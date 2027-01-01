@@ -280,24 +280,24 @@ export default function HalamanEvaluasi() {
          </div>
       </div>
 
-      <div className="bg-white border-b-2 border-blue-100 px-4 md:px-6 py-4 shadow-sm">
+      <div className="bg-white border-b-2 border-blue-100 px-3 sm:px-4 md:px-6 py-2.5 md:py-4 shadow-sm">
         <div className="max-w-3xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-bold text-gray-500">
-            <span>Pilih Nomor Soal:</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 md:mb-3 text-[11px] sm:text-xs font-bold text-gray-500">
+            <span className="hidden sm:inline">Pilih Nomor Soal:</span>
             <div className="flex flex-wrap gap-3">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-green-500 inline-block"></span> Dijawab ({totalTerjawab})</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-gray-200 inline-block"></span> Kosong ({totalKosong})</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-green-500 inline-block"></span> Dijawab ({totalTerjawab})</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-gray-200 inline-block"></span> Kosong ({totalKosong})</span>
             </div>
           </div>
-          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <div className="flex md:grid md:grid-cols-10 gap-1.5 md:gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
             {soalUjian.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setIndexSoal(idx)}
-                className={`min-h-11 rounded-xl font-black text-sm border cursor-pointer transition ${
+                className={`shrink-0 min-w-10 h-10 md:min-w-0 md:min-h-11 rounded-xl font-black text-xs sm:text-sm border cursor-pointer transition ${
                   jawabanUser[idx] ? "bg-green-500 text-white border-green-600" : "bg-gray-100 text-gray-600 border-gray-200"
-                } ${idx === indexSoal ? "ring-4 ring-blue-300 scale-105" : ""}`}
+                } ${idx === indexSoal ? "ring-3 ring-blue-300" : ""}`}
               >
                 {idx + 1}
               </button>

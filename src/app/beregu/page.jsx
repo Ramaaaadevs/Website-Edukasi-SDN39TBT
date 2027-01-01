@@ -138,6 +138,15 @@ export default function HalamanKuisBeregu() {
   const [scratchpadTim, setScratchpadTim] = useState({ 0: false, 1: false });
   const balapanTimersRef = useRef([]);
   const waktuBerjalanRef = useRef(0);
+  // Refs sinkron untuk multi-touch bersamaan (agar dua jari di milidetik yang sama tidak saling menimpa / delay)
+  const belahRef = useRef({ choices: {}, winner: null });
+  const balapanLockRef = useRef([false, false]);
+  const balapanIdxRef = useRef([0, 0]);
+  const waktuHabisRef = useRef(false);
+
+  useEffect(() => {
+    waktuHabisRef.current = waktuHabis;
+  }, [waktuHabis]);
 
   useEffect(() => {
     waktuBerjalanRef.current = waktuBerjalan;
@@ -289,6 +298,10 @@ export default function HalamanKuisBeregu() {
     setSisaWaktu(detikPerSoal);
     setWaktuBerjalan(0);
     waktuBerjalanRef.current = 0;
+    waktuHabisRef.current = false;
+    belahRef.current = { choices: {}, winner: null };
+    balapanLockRef.current = [false, false];
+    balapanIdxRef.current = [0, 0];
     setBalapanState([
       { index: 0, feedback: null, dipilih: null, selesai: false, waktuSelesai: null },
       { index: 0, feedback: null, dipilih: null, selesai: false, waktuSelesai: null },
@@ -315,15 +328,24 @@ export default function HalamanKuisBeregu() {
     }
   };
 
-  // Handler mode Adu Cepat 1 Soal (Rebutan) — memakai kunci teracak milik masing-masing tim
+  // Handler mode Adu Cepat 1 Soal (Rebutan) — atomik dengan ref agar multi-touch bersamaan akurat
   const handleJawabBelah = (teamIdx, opsi) => {
     const soalTim = soalPerTim[teamIdx]?.[indexSoal] || soalAktif;
-    if (rondeSelesai || !soalTim || pilihanTim[teamIdx] !== undefined) return;
+    if (
+      !soalTim ||
+      waktuHabisRef.current ||
+      belahRef.current.winner !== null ||
+      belahRef.current.choices[teamIdx] !== undefined
+    ) {
+      return;
+    }
 
-    const nextPilihan = { ...pilihanTim, [teamIdx]: opsi };
-    setPilihanTim(nextPilihan);
+    belahRef.current.choices[teamIdx] = opsi;
+    const snapshot = { ...belahRef.current.choices };
+    setPilihanTim(snapshot);
 
     if (opsi === soalTim["JAWABAN BENAR"]) {
+      belahRef.current.winner = teamIdx;
       setPemenangRonde(teamIdx);
       setTim((prev) =>
         prev.map((t, idx) =>
@@ -334,19 +356,22 @@ export default function HalamanKuisBeregu() {
       setTim((prev) =>
         prev.map((t, idx) => (idx === teamIdx ? { ...t, salah: t.salah + 1 } : t))
       );
-      if (nextPilihan[0] !== undefined && nextPilihan[1] !== undefined) {
+      if (snapshot[0] !== undefined && snapshot[1] !== undefined) {
+        belahRef.current.winner = "seri";
         setPemenangRonde("seri");
       }
     }
   };
 
-  // Handler mode Balapan Soal (independen, urutan soal sama, pilihan teracak per tim)
+  // Handler mode Balapan Soal — kunci per tim dengan ref agar kedua tim bisa tap bersamaan tanpa delay
   const handleJawabBalapan = (teamIdx, opsi) => {
-    const stateTim = balapanState[teamIdx];
-    if (!stateTim || stateTim.selesai || stateTim.feedback !== null) return;
-    const soalTim = soalPerTim[teamIdx]?.[stateTim.index] || soalList[stateTim.index];
+    if (balapanLockRef.current[teamIdx]) return;
+    const curIdx = balapanIdxRef.current[teamIdx];
+    if (curIdx >= soalList.length) return;
+    const soalTim = soalPerTim[teamIdx]?.[curIdx] || soalList[curIdx];
     if (!soalTim) return;
 
+    balapanLockRef.current[teamIdx] = true;
     const isBenar = opsi === soalTim["JAWABAN BENAR"];
 
     setBalapanState((prev) =>
@@ -370,12 +395,14 @@ export default function HalamanKuisBeregu() {
     }
 
     // Jeda singkat agar feedback terlihat: benar lebih cepat (350ms), salah sedikit lebih lama (750ms)
-    // supaya tidak untung kalau asal pencet terus!
     const delay = isBenar ? 350 : 750;
     const tid = setTimeout(() => {
-      const nextIdx = stateTim.index + 1;
+      const nextIdx = curIdx + 1;
       const done = nextIdx >= soalList.length;
       const finishTime = done ? waktuBerjalanRef.current : null;
+
+      balapanIdxRef.current[teamIdx] = done ? curIdx : nextIdx;
+      balapanLockRef.current[teamIdx] = done;
 
       if (done) {
         setTim((prev) =>
@@ -389,7 +416,7 @@ export default function HalamanKuisBeregu() {
         prev.map((s, i) =>
           i === teamIdx
             ? {
-                index: done ? stateTim.index : nextIdx,
+                index: done ? curIdx : nextIdx,
                 feedback: null,
                 dipilih: null,
                 selesai: done,
@@ -420,6 +447,8 @@ export default function HalamanKuisBeregu() {
     setJawabanTerpilih(null);
     setPilihanTim({});
     setPemenangRonde(null);
+    belahRef.current = { choices: {}, winner: null };
+    waktuHabisRef.current = false;
     setWaktuHabis(false);
     setSisaWaktu(detikPerSoal);
   };
@@ -516,7 +545,7 @@ export default function HalamanKuisBeregu() {
                 Mata Pelajaran
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {MAPEL_LIST.map((m) => {
+                {MAPEL_LIST.map((m, idx) => {
                   const active = mapelSlug === m.slug;
                   return (
                     <button
@@ -528,7 +557,9 @@ export default function HalamanKuisBeregu() {
                           ? { backgroundColor: "#2563eb", borderColor: "#1d4ed8", color: "#ffffff" }
                           : { backgroundColor: "#f8fafc", borderColor: "#e2e8f0", color: "#334155" }
                       }
-                      className="min-h-12 px-3 py-2.5 rounded-xl border-2 font-bold text-sm transition cursor-pointer active:scale-95"
+                      className={`min-h-12 px-3 py-2.5 rounded-xl border-2 font-bold text-sm transition cursor-pointer active:scale-95 ${
+                        idx === 0 ? "col-span-2 sm:col-span-1" : ""
+                      }`}
                     >
                       {m.label}
                     </button>
@@ -765,6 +796,9 @@ export default function HalamanKuisBeregu() {
         </div>
 
         {/* 2 PANEL BALAPAN MANDIRI — DIPISAH LEBAR AGAR TIDAK NYONTEK & TIDAK BERSENGGOLAN */}
+        <div className="md:hidden mx-4 mt-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold text-center">
+          Mode Lomba Cepat lebih nyaman di layar besar atau HP posisi miring (landscape).
+        </div>
         <main className="relative flex-1 w-full px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 lg:gap-28">
           {/* Garis pemisah tengah samar */}
           <div
@@ -970,9 +1004,17 @@ export default function HalamanKuisBeregu() {
                             key={opsi}
                             type="button"
                             disabled={st.feedback !== null}
-                            onClick={() => handleJawabBalapan(teamIdx, opsi)}
+                            onPointerDown={(e) => {
+                              if (st.feedback !== null) return;
+                              e.preventDefault();
+                              handleJawabBalapan(teamIdx, opsi);
+                            }}
+                            onClick={(e) => {
+                              // Hanya fallback keyboard (Enter/Space); sentuh/klik sudah ditangani pointerdown
+                              if (e.detail === 0) handleJawabBalapan(teamIdx, opsi);
+                            }}
                             style={btnStyle}
-                            className={`p-3.5 min-h-14 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
+                            className={`touch-none select-none p-3.5 min-h-14 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
                               st.feedback !== null ? "cursor-default" : "cursor-pointer active:scale-[0.98]"
                             }`}
                           >
@@ -1223,9 +1265,16 @@ export default function HalamanKuisBeregu() {
                           key={opsi}
                           type="button"
                           disabled={terkunci}
-                          onClick={() => handleJawabBelah(teamIdx, opsi)}
+                          onPointerDown={(e) => {
+                            if (terkunci) return;
+                            e.preventDefault();
+                            handleJawabBelah(teamIdx, opsi);
+                          }}
+                          onClick={(e) => {
+                            if (e.detail === 0) handleJawabBelah(teamIdx, opsi);
+                          }}
                           style={btnStyle}
-                          className={`p-4 min-h-16 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
+                          className={`touch-none select-none p-4 min-h-16 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
                             terkunci ? "cursor-default" : "cursor-pointer active:scale-[0.98]"
                           }`}
                         >

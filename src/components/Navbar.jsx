@@ -57,7 +57,7 @@ export default function Navbar() {
         
         {/* LOGO KIRI */}
         <Link href="/" className="nav-logo" onClick={closeMenu}>
-          <span><Image src="/images/IconLogo.png" alt="Logo" width={56} height={56} /></span> 
+          <span className="shrink-0"><Image src="/images/IconLogo.png" alt="Logo" width={42} height={42} className="md:w-14 md:h-14 w-10 h-10" /></span> 
           <span>60KUIZ</span>
         </Link>
 

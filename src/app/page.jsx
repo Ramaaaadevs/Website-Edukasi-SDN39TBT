@@ -54,7 +54,7 @@ export default function Beranda() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Fitur Baru: Kuis Beregu</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Sekarang bisa lomba seru antartim dengan 3 pilihan mode: Bergantian (2–4 tim), Rebutan, dan Lomba Cepat kanan–kiri lengkap dengan pilihan jawaban teracak, podium pemenang, dan konfeti otomatis.</p>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Sekarang bisa lomba seru antartim dengan 3 mode: Bergantian (2–4 tim), Rebutan, dan Lomba Cepat kanan–kiri yang bisa ditekan bersamaan dengan pilihan jawaban teracak.</p>
                   </div>
                 </div>
 
@@ -65,7 +65,7 @@ export default function Beranda() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Mapel Komputer Lengkap & Soal Bergambar</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi dan kuis Komputer kini sudah tersedia (Berpikir Komputasional, Ms. Word, Excel & Internet Aman). Soal Matematika juga ditambah diagram bergambar dan sebagian ikut masuk ke mode Random.</p>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi dan kuis Komputer kini tersedia lengkap (Berpikir Komputasional, Ms. Word, Excel & Internet Aman). Soal Matematika juga ditambah diagram bergambar.</p>
                   </div>
                 </div>
 
@@ -76,7 +76,7 @@ export default function Beranda() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Materi & Soal Lebih Mudah Dipahami</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi Pecahan dilengkapi gambar pizza dan batang, bab Reading & Grammar Bahasa Inggris sudah lengkap dengan tombol Dengarkan, dan beberapa soal IPA yang terlalu sulit sudah disederhanakan untuk kelas 5 & 6.</p>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi Pecahan kini memakai ilustrasi visual, bab Reading & Grammar Bahasa Inggris lengkap dengan tombol Dengarkan, dan beberapa soal IPA yang terlalu sulit sudah disederhanakan untuk kelas 5 & 6.</p>
                   </div>
                 </div>
 
@@ -97,8 +97,8 @@ export default function Beranda() {
                     ⚡
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Lebih Lancar, Aman & Ada Rekap Nilai</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Progres ujian otomatis tersimpan jika halaman sempat ter-refresh, musik latar aktif saat ujian maupun kuis, tersedia skor terbaik lokal dan unduh rekap CSV, serta perbaikan akurasi timer dan kunci jawaban.</p>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Lebih Lancar, Aman & Nyaman di HP</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Tampilan HP lebih rapi dan proporsional, progres ujian otomatis tersimpan jika halaman ter-refresh, serta tersedia skor terbaik lokal dan unduh rekap nilai (CSV).</p>
                   </div>
                 </div>
               </div>

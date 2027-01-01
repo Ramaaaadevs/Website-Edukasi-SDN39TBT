@@ -631,54 +631,57 @@ export default function HalamanUjianAkhir() {
       <audio ref={audioRef} src="/backsound.mp3" loop />
 
       {/* HEADER & CONTROLS */}
-      <div className="bg-white px-4 md:px-6 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2 shrink-0 sticky top-0 z-20">
-        <div>
-          <span className="text-xs text-gray-400 font-bold uppercase tracking-wider block">
-            {mapelSlug === "random" ? "Mode Random" : `Ujian Kelas ${kelasId}`}
-            {namaPeserta.trim() ? ` • ${namaPeserta.trim()}` : ""}
-          </span>
-          <span className="text-base md:text-lg font-bold text-blue-900 capitalize">
-            {mapelSlug.replace("-", " ")}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div
-            className="min-h-11 px-3 rounded-xl font-bold text-sm flex items-center gap-1.5 border bg-blue-50 text-blue-700 border-blue-200 select-none"
-            title="Jumlah soal terjawab"
-          >
-            <LayoutGrid size={18} />
-            <span>{totalTerjawab}/{soalUjian.length}</span>
+      <div className="bg-white px-3 sm:px-4 md:px-6 py-2.5 md:py-3 shadow-sm shrink-0 sticky top-0 z-20 border-b border-gray-100">
+        <div className="flex items-center justify-between gap-2 max-w-5xl mx-auto">
+          <div className="min-w-0">
+            <span className="hidden sm:block text-xs text-gray-400 font-bold uppercase tracking-wider">
+              {mapelSlug === "random" ? "Mode Random" : `Ujian Kelas ${kelasId}`}
+              {namaPeserta.trim() ? ` • ${namaPeserta.trim()}` : ""}
+            </span>
+            <span className="text-sm sm:text-base md:text-lg font-black text-blue-900 capitalize truncate block">
+              {mapelSlug.replace("-", " ")}
+            </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowScratchpad(true)}
-            className="min-h-11 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-sm flex items-center gap-1.5 transition cursor-pointer"
-            title="Papan Corat-coret"
-          >
-            <PenTool size={18} />
-            <span className="hidden sm:inline">Corat-coret</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div
+              className="min-h-9 sm:min-h-11 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-1.5 border bg-blue-50 text-blue-700 border-blue-200 select-none"
+              title="Jumlah soal terjawab"
+            >
+              <LayoutGrid size={15} />
+              <span>{totalTerjawab}/{soalUjian.length}</span>
+            </div>
 
-          <button
-            type="button"
-            onClick={toggleMusic}
-            className="min-h-11 min-w-11 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center transition cursor-pointer"
-            title={isMuted ? "Putar Musik" : "Matikan Musik"}
-            aria-label={isMuted ? "Putar Musik" : "Matikan Musik"}
-          >
-            {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setShowScratchpad(true)}
+              className="min-h-9 min-w-9 sm:min-h-11 sm:px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer"
+              title="Papan Corat-coret"
+              aria-label="Papan Corat-coret"
+            >
+              <PenTool size={16} />
+              <span className="hidden sm:inline">Corat-coret</span>
+            </button>
 
-          <div
-            className={`font-mono font-bold px-3.5 py-2 min-h-11 flex items-center rounded-xl border text-sm md:text-base ${
-              waktuSisa < 300
-                ? "bg-red-50 text-red-600 border-red-200 animate-pulse"
-                : "bg-blue-50 text-blue-600 border-blue-100"
-            }`}
-          >
-            ⏰ {formatWaktu(waktuSisa)}
+            <button
+              type="button"
+              onClick={toggleMusic}
+              className="min-h-9 min-w-9 sm:min-h-11 sm:min-w-11 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center transition cursor-pointer"
+              title={isMuted ? "Putar Musik" : "Matikan Musik"}
+              aria-label={isMuted ? "Putar Musik" : "Matikan Musik"}
+            >
+              {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
+
+            <div
+              className={`font-mono font-bold px-2.5 sm:px-3.5 py-1.5 min-h-9 sm:min-h-11 flex items-center rounded-xl border text-xs sm:text-sm md:text-base ${
+                waktuSisa < 300
+                  ? "bg-red-50 text-red-600 border-red-200 animate-pulse"
+                  : "bg-blue-50 text-blue-600 border-blue-100"
+              }`}
+            >
+              ⏰ {formatWaktu(waktuSisa)}
+            </div>
           </div>
         </div>
       </div>
@@ -687,18 +690,19 @@ export default function HalamanUjianAkhir() {
         <div className="bg-blue-600 h-2 transition-all duration-300" style={{ width: `${progress}%` }}></div>
       </div>
 
-      {/* PANEL NAVIGASI NOMOR SOAL (SELALU TAMPIL) */}
-      <div className="bg-white border-b-2 border-blue-100 px-4 md:px-6 py-4 shadow-sm z-10">
+      {/* PANEL NAVIGASI NOMOR SOAL — 1 baris scroll di HP, grid penuh di layar besar */}
+      <div className="bg-white border-b-2 border-blue-100 px-3 sm:px-4 md:px-6 py-2.5 md:py-4 shadow-sm z-10">
         <div className="max-w-4xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-bold text-gray-500">
-            <span>Pilih Nomor Soal:</span>
-            <div className="flex flex-wrap gap-3">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-green-500 inline-block"></span> Dijawab ({totalTerjawab})</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-yellow-400 inline-block"></span> Ragu ({totalRagu})</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-gray-200 inline-block"></span> Kosong ({totalKosong})</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 md:mb-3 text-[11px] sm:text-xs font-bold text-gray-500">
+            <span className="hidden sm:inline">Pilih Nomor Soal:</span>
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-green-500 inline-block"></span> Dijawab ({totalTerjawab})</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-yellow-400 inline-block"></span> Ragu ({totalRagu})</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-gray-200 inline-block"></span> Kosong ({totalKosong})</span>
             </div>
           </div>
-          <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2">
+
+          <div className="flex md:grid md:grid-cols-10 gap-1.5 md:gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
             {soalUjian.map((_, idx) => {
               const isActive = idx === indexSoal;
               const isAnswered = jawabanUser[idx] !== undefined;
@@ -707,14 +711,14 @@ export default function HalamanUjianAkhir() {
               let cls = "bg-gray-100 text-gray-600 border-gray-200";
               if (isFlagged) cls = "bg-yellow-400 text-blue-950 border-yellow-500";
               else if (isAnswered) cls = "bg-green-500 text-white border-green-600";
-              if (isActive) cls += " ring-4 ring-blue-300 scale-105";
+              if (isActive) cls += " ring-3 ring-blue-300";
 
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => pindahKeSoal(idx)}
-                  className={`min-h-11 rounded-xl font-black text-sm border transition cursor-pointer ${cls}`}
+                  className={`shrink-0 min-w-10 h-10 md:min-w-0 md:min-h-11 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer ${cls}`}
                 >
                   {idx + 1}
                 </button>
@@ -841,7 +845,7 @@ export default function HalamanUjianAkhir() {
                 <button
                   key={opsi}
                   onClick={() => handlePilihJawaban(opsi)}
-                  className={`p-5 min-h-16 rounded-2xl border-2 text-left font-bold transition active:scale-[0.99] flex items-center gap-4 w-full cursor-pointer ${btnStyle}`}
+                  className={`p-3.5 sm:p-5 min-h-13 sm:min-h-16 rounded-2xl border-2 text-left font-bold transition active:scale-[0.99] flex items-center gap-3 sm:gap-4 w-full cursor-pointer ${btnStyle}`}
                 >
                   <span
                     className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-sm font-black border ${badgeStyle}`}
@@ -881,46 +885,50 @@ export default function HalamanUjianAkhir() {
             </div>
           )}
 
-          {/* TOMBOL NAVIGASI BAWAH */}
-          <div className="mt-8 mb-10 flex flex-wrap justify-between items-center gap-3">
+          {/* TOMBOL NAVIGASI BAWAH — 1 baris rapi di HP */}
+          <div className="mt-6 sm:mt-8 mb-8 grid grid-cols-3 sm:flex sm:justify-between items-center gap-2 sm:gap-3">
             <button
               onClick={handlePrev}
               disabled={indexSoal === 0}
-              className={`min-h-14 flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold transition ${
+              className={`min-h-12 sm:min-h-14 flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-sm sm:text-base font-bold transition ${
                 indexSoal === 0
                   ? "text-gray-300 cursor-not-allowed bg-gray-50 border border-gray-100"
                   : "text-gray-700 hover:bg-gray-100 border-2 border-gray-200 bg-white cursor-pointer active:scale-95"
               }`}
             >
-              <ChevronLeft size={20} /> Prev
+              <ChevronLeft size={18} /> <span>Prev</span>
             </button>
 
             <button
               type="button"
               onClick={toggleRaguRagu}
-              className={`min-h-14 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold border-2 transition cursor-pointer active:scale-95 ${
+              className={`min-h-12 sm:min-h-14 flex items-center justify-center gap-1 sm:gap-2 px-2.5 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-sm sm:text-base font-bold border-2 transition cursor-pointer active:scale-95 ${
                 raguRagu[indexSoal]
                   ? "bg-yellow-400 text-blue-950 border-yellow-500"
                   : "bg-white text-gray-600 border-gray-200 hover:bg-yellow-50"
               }`}
             >
-              <Flag size={18} />
-              <span>{raguRagu[indexSoal] ? "Ditandai Ragu" : "Ragu-ragu"}</span>
+              <Flag size={16} />
+              <span className="sm:hidden">{raguRagu[indexSoal] ? "Ragu ✓" : "Ragu"}</span>
+              <span className="hidden sm:inline">{raguRagu[indexSoal] ? "Ditandai Ragu" : "Ragu-ragu"}</span>
             </button>
 
             {indexSoal === soalUjian.length - 1 ? (
               <button
                 onClick={() => setShowConfirm(true)}
-                className="min-h-14 bg-[#00CBB8] text-white px-8 py-3 rounded-2xl font-black text-lg shadow-lg hover:bg-teal-500 active:scale-95 transition cursor-pointer"
+                className="min-h-12 sm:min-h-14 flex items-center justify-center bg-[#00CBB8] text-white px-3 sm:px-8 py-2.5 sm:py-3 rounded-2xl font-black text-sm sm:text-lg shadow-lg hover:bg-teal-500 active:scale-95 transition cursor-pointer"
               >
-                Selesai Ujian
+                <span className="sm:hidden">Selesai</span>
+                <span className="hidden sm:inline">Selesai Ujian</span>
               </button>
             ) : (
               <button
                 onClick={handleNext}
-                className="min-h-14 flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-2xl font-black text-lg shadow-lg hover:bg-blue-700 active:scale-95 transition cursor-pointer"
+                className="min-h-12 sm:min-h-14 flex items-center justify-center gap-1 sm:gap-2 bg-blue-600 text-white px-3 sm:px-8 py-2.5 sm:py-3 rounded-2xl font-black text-sm sm:text-lg shadow-lg hover:bg-blue-700 active:scale-95 transition cursor-pointer"
               >
-                Next Soal <ChevronRight size={20} />
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next Soal</span>
+                <ChevronRight size={18} />
               </button>
             )}
           </div>
