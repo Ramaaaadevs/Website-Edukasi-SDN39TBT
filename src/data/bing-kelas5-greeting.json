@@ -1,13 +1,13 @@
 [
   {
     "ID SOAL": 1,
-    "PERTANYAAN": "What place is shown in the picture (students playing in yard)?",
+    "PERTANYAAN": "Students are playing and studying together in the yard. What place is this?",
     "A": "Market",
     "B": "School",
     "C": "Beach",
     "D": "Zoo",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Kata 'students' (murid-murid) dan 'yard' (halaman tempat bermain) menunjukkan latar tempat di sekolah (School)."
+    "PEMBAHASAN": "Kata \"students\" (murid-murid) dan \"yard\" (halaman) menunjukkan tempat di sekolah (School)."
   },
   {
     "ID SOAL": 2,
@@ -311,13 +311,13 @@
   },
   {
     "ID SOAL": 32,
-    "PERTANYAAN": "Time shown 07:00?",
+    "PERTANYAAN": "The clock shows 07:00. How do we say it in English?",
     "A": "Seven o'clock",
     "B": "Six o'clock",
     "C": "Eight o'clock",
     "D": "Nine o'clock",
     "JAWABAN BENAR": "A",
-    "PEMBAHASAN": "Angka penunjuk jam 07.00 tepat dibaca dalam format bahasa Inggris formal sebagai 'Seven o'clock'."
+    "PEMBAHASAN": "Jam 07.00 tepat dalam bahasa Inggris dibaca \"Seven o'clock\"."
   },
   {
     "ID SOAL": 33,
@@ -441,33 +441,33 @@
   },
   {
     "ID SOAL": 45,
-    "PERTANYAAN": "Picture: Boy playing football. He is...",
+    "PERTANYAAN": "Rafi kicks a ball with his friends on a green field. What is he doing?",
     "A": "reading a book",
     "B": "playing football",
     "C": "swimming",
     "D": "riding a bike",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Deskripsi gambar anak laki-laki sedang menggiring bola di lapangan menunjukkan aktivitas bermain sepak bola (playing football)."
+    "PEMBAHASAN": "Menendang bola (kicks a ball) di lapangan artinya bermain sepak bola (playing football)."
   },
   {
     "ID SOAL": 46,
-    "PERTANYAAN": "Picture: Girl riding bicycle. She is...",
+    "PERTANYAAN": "Nadia pedals two wheels to go to the park every Sunday. What is she doing?",
     "A": "walking",
     "B": "running",
     "C": "riding a bicycle",
     "D": "playing basketball",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Deskripsi gambar anak perempuan yang sedang mengayuh sepeda menunjukkan aktivitas bersepeda (riding a bicycle)."
+    "PEMBAHASAN": "Mengayuh kendaraan roda dua (pedals two wheels) artinya sedang bersepeda (riding a bicycle)."
   },
   {
     "ID SOAL": 47,
-    "PERTANYAAN": "Picture: Flying kite outside. Location?",
+    "PERTANYAAN": "Where is the best place to fly a kite when it is windy?",
     "A": "Outside",
     "B": "In the library",
     "C": "In the classroom",
     "D": "In the kitchen",
     "JAWABAN BENAR": "A",
-    "PEMBAHASAN": "Permainan menerbangkan layang-layang (flying kite) membutuhkan area terbuka dan embusan angin, jadi harus dilakukan di luar ruangan (Outside)."
+    "PEMBAHASAN": "Bermain layang-layang butuh tempat luas dan angin, jadi paling cocok dilakukan di luar ruangan (Outside)."
   },
   {
     "ID SOAL": 48,
@@ -511,13 +511,13 @@
   },
   {
     "ID SOAL": 52,
-    "PERTANYAAN": "Picture: Houses, school, market. This is a...",
+    "PERTANYAAN": "There are houses, a school, and a traditional market in one area where people live. This place is a...",
     "A": "zoo",
     "B": "hometown",
     "C": "beach",
     "D": "mountain",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Gabungan area perumahan warga, sekolah, beserta pasar tradisional menggambarkan lingkungan pemukiman atau kampung halaman (Hometown)."
+    "PEMBAHASAN": "Lingkungan yang berisi rumah, sekolah, dan pasar menggambarkan kampung halaman atau tempat tinggal (hometown)."
   },
   {
     "ID SOAL": 53,
@@ -531,13 +531,13 @@
   },
   {
     "ID SOAL": 54,
-    "PERTANYAAN": "Picture shows a river near houses.",
+    "PERTANYAAN": "Near the village houses, clean water flows slowly to the sea. What sentence describes this village?",
     "A": "It has a river",
     "B": "It is in desert",
     "C": "It has airport",
     "D": "It is crowded",
     "JAWABAN BENAR": "A",
-    "PEMBAHASAN": "Keterangan gambar menunjukkan objek aliran air sungai dekat perumahan, sehingga kalimat penjelas yang benar adalah 'It has a river' (Tempat itu memiliki sungai)."
+    "PEMBAHASAN": "Air yang mengalir di dekat rumah warga berarti ada sungai, sehingga kalimat yang tepat adalah \"It has a river\"."
   },
   {
     "ID SOAL": 55,
@@ -611,13 +611,13 @@
   },
   {
     "ID SOAL": 62,
-    "PERTANYAAN": "Text about 'My Favorite Show'.",
+    "PERTANYAAN": "Rani writes a story titled \"My Favorite Show\" about a fun cartoon she watches at night. What is the main topic of her story?",
     "A": "My school",
     "B": "My favorite food",
     "C": "My favorite show",
     "D": "My hobby",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Judul teks 'My Favorite Show' secara eksplisit menceritakan tentang tontonan atau acara favorit pilihan seseorang (My favorite show)."
+    "PEMBAHASAN": "Judul dan isi ceritanya membahas acara TV kesukaan Rani, yaitu \"My favorite show\"."
   },
   {
     "ID SOAL": 63,
@@ -681,13 +681,13 @@
   },
   {
     "ID SOAL": 69,
-    "PERTANYAAN": "Healthy habit in picture?",
+    "PERTANYAAN": "Which of the following is a healthy habit we should do every week?",
     "A": "Sleeping",
     "B": "Watching TV",
     "C": "Exercising",
     "D": "Junk food",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Kebiasaan menjaga pola hidup sehat (healthy habit) di antara pilihan tersebut adalah berolahraga secara teratur (Exercising)."
+    "PEMBAHASAN": "Dari semua pilihan, kebiasaan yang menyehatkan tubuh adalah berolahraga (Exercising)."
   },
   {
     "ID SOAL": 70,
@@ -967,7 +967,7 @@
     "C": "on",
     "D": "to",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Kata depan penunjuk waktu (*preposition of time*) yang paling tepat dipasangkan di depan nama-nama hari (seperti Monday) adalah kata 'on'."
+    "PEMBAHASAN": "Kata depan penunjuk waktu (preposition of time) yang paling tepat dipasangkan di depan nama-nama hari (seperti Monday) adalah kata 'on'."
   },
   {
     "ID SOAL": 98,
@@ -1057,7 +1057,7 @@
     "C": "children",
     "D": "childrens",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Kata benda 'child' memiliki bentuk perubahan jamak tidak beraturan (*irregular plural*). Bentuk jamak dari anak adalah 'children' tanpa tambahan -s lagi."
+    "PEMBAHASAN": "Kata benda 'child' memiliki bentuk perubahan jamak tidak beraturan (irregular plural). Bentuk jamak dari anak adalah 'children' tanpa tambahan -s lagi."
   },
   {
     "ID SOAL": 107,
@@ -1077,7 +1077,7 @@
     "C": "is watching",
     "D": "watched",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Keterangan waktu 'now' menandakan kejadian sedang berlangsung saat ini (*Present Continuous Tense*), rumusnya adalah to be + Verb-ing ('is watching')."
+    "PEMBAHASAN": "Keterangan waktu 'now' menandakan kejadian sedang berlangsung saat ini (Present Continuous Tense), rumusnya adalah to be + Verb-ing ('is watching')."
   },
   {
     "ID SOAL": 109,
@@ -1201,13 +1201,13 @@
   },
   {
     "ID SOAL": 121,
-    "PERTANYAAN": "Lesson from picture?",
+    "PERTANYAAN": "After playing football in the hot sun, a child drinks a glass of water. What good lesson can we learn?",
     "A": "Games healthy",
     "B": "Drink water important",
     "C": "Stay indoors",
     "D": "Eat sweets",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Pesan edukatif dari visual anak yang minum setelah beraktivitas mengajari kita bahwa rutin minum air putih itu sangat penting bagi kesehatan (Drink water important)."
+    "PEMBAHASAN": "Minum air setelah beraktivitas mengingatkan kita bahwa minum air putih itu penting bagi tubuh (Drink water important)."
   },
   {
     "ID SOAL": 122,
@@ -1267,7 +1267,7 @@
     "C": "few",
     "D": "a few",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Kata benda air ('water') tergolong jenis benda yang tidak dapat dihitung (*uncountable noun*). Penunjuk jumlah 'banyak' untuk benda tidak dapat dihitung wajib menggunakan kata 'much'."
+    "PEMBAHASAN": "Kata benda air ('water') tergolong jenis benda yang tidak dapat dihitung (uncountable noun). Penunjuk jumlah 'banyak' untuk benda tidak dapat dihitung wajib menggunakan kata 'much'."
   },
   {
     "ID SOAL": 128,
@@ -1287,7 +1287,7 @@
     "C": "biggest",
     "D": "more big",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Kalimat perbandingan (*Comparative Degree*) ditandai dengan kata 'than'. Untuk kata sifat pendek satu suku kata seperti 'big', bentuk komparatifnya adalah menambahkan akhiran -ger sehingga menjadi 'bigger'."
+    "PEMBAHASAN": "Kalimat perbandingan (Comparative Degree) ditandai dengan kata 'than'. Untuk kata sifat pendek satu suku kata seperti 'big', bentuk komparatifnya adalah menambahkan akhiran -ger sehingga menjadi 'bigger'."
   },
   {
     "ID SOAL": 130,
@@ -1297,7 +1297,7 @@
     "C": "but",
     "D": "and",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Kalimat ini menggabungkan dua kondisi yang kontradiktif (lelah vs menyelesaikan tugas). Kata hubung pertentangan (*conjunction*) yang tepat untuk mengartikan kata 'tetapi' adalah 'but'."
+    "PEMBAHASAN": "Kalimat ini menggabungkan dua kondisi yang kontradiktif (lelah vs menyelesaikan tugas). Kata hubung pertentangan (conjunction) yang tepat untuk mengartikan kata 'tetapi' adalah 'but'."
   },
   {
     "ID SOAL": 131,
@@ -1307,6 +1307,96 @@
     "C": "not to be",
     "D": "didn't be",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Kalimat ini menggunakan pola kalimat perintah tidak langsung dalam bentuk larangan (*indirect negative command*). Pola baku setelah kata kerja 'asked' adalah diikuti oleh 'not to be + adjective' ('not to be noisy')."
+    "PEMBAHASAN": "Kalimat ini menggunakan pola kalimat perintah tidak langsung dalam bentuk larangan (indirect negative command). Pola baku setelah kata kerja 'asked' adalah diikuti oleh 'not to be + adjective' ('not to be noisy')."
+  },
+  {
+    "ID SOAL": 132,
+    "PERTANYAAN": "Read the short text:\n\"Hello! My name is Tari. I live in a quiet village. Every morning, I help my mother water the flowers before going to school.\"\nWhat does Tari do every morning before school?",
+    "A": "She plays video games",
+    "B": "She waters the flowers",
+    "C": "She goes to the market",
+    "D": "She sleeps again",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Pada kalimat ketiga tertulis \"I help my mother water the flowers before going to school\", artinya Tari menyiram bunga."
+  },
+  {
+    "ID SOAL": 133,
+    "PERTANYAAN": "From Tari's story: \"I live in a quiet village.\" What does the word \"quiet\" mean?",
+    "A": "Very noisy",
+    "B": "Very dirty",
+    "C": "Calm and peaceful",
+    "D": "Very hot",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Kata \"quiet\" artinya tenang dan tidak ramai/berisik (calm and peaceful)."
+  },
+  {
+    "ID SOAL": 134,
+    "PERTANYAAN": "Read the short text:\n\"Budi has a cat named Milo. Milo has white fur and likes to drink milk. Every afternoon, Budi plays with Milo in the living room.\"\nWhere do Budi and Milo play?",
+    "A": "In the kitchen",
+    "B": "In the living room",
+    "C": "At school",
+    "D": "In the garden",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Di kalimat terakhir tertulis \"Budi plays with Milo in the living room\" (di ruang tamu)."
+  },
+  {
+    "ID SOAL": 135,
+    "PERTANYAAN": "Read the short text:\n\"Today is Saturday. My class will clean the classroom together. Dani sweeps the floor, and Sinta cleans the whiteboard.\"\nWho sweeps the floor?",
+    "A": "Sinta",
+    "B": "The teacher",
+    "C": "Dani",
+    "D": "Nobody",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Pada teks tertulis jelas \"Dani sweeps the floor\", artinya Dani yang menyapu lantai."
+  },
+  {
+    "ID SOAL": 136,
+    "PERTANYAAN": "My brother ... to school by bicycle every day.",
+    "A": "go",
+    "B": "goes",
+    "C": "going",
+    "D": "went",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Subjek tunggal \"My brother\" pada kalimat kebiasaan (Simple Present Tense) memakai kata kerja berakhiran -s/-es, jadi \"goes\"."
+  },
+  {
+    "ID SOAL": 137,
+    "PERTANYAAN": "Yesterday, we ... football after school.",
+    "A": "play",
+    "B": "plays",
+    "C": "played",
+    "D": "playing",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Ada keterangan waktu lampau \"Yesterday\" (kemarin), jadi kata kerja berubah ke bentuk lampau (Verb 2), yaitu \"played\"."
+  },
+  {
+    "ID SOAL": 138,
+    "PERTANYAAN": "The elephant is ... than the rabbit.",
+    "A": "big",
+    "B": "bigger",
+    "C": "biggest",
+    "D": "small",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Untuk membandingkan dua benda/hewan (pakai kata \"than\"), kata sifat pendek ditambah -er menjadi \"bigger\" (lebih besar)."
+  },
+  {
+    "ID SOAL": 139,
+    "PERTANYAAN": "There are ... apples on the table.",
+    "A": "a",
+    "B": "an",
+    "C": "one",
+    "D": "three",
+    "JAWABAN BENAR": "D",
+    "PEMBAHASAN": "Karena \"are\" dan \"apples\" menunjukkan jumlah lebih dari satu (jamak), pilihan yang tepat adalah \"three\" (tiga)."
+  },
+  {
+    "ID SOAL": 140,
+    "PERTANYAAN": "Doni is hungry, ... he buys a bowl of meatballs at the canteen.",
+    "A": "so",
+    "B": "but",
+    "C": "or",
+    "D": "because",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "\"So\" artinya \"jadi/sehingga\", cocok menghubungkan sebab (Doni lapar) dengan akibat (dia membeli bakso)."
   }
 ]

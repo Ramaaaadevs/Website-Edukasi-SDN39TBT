@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, CheckCircle, XCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle, XCircle, PenTool, Volume2 } from "lucide-react";
 
 // IMPORT DATA ALUR BELAJAR (YANG BARU KITA BUAT)
 import { databaseAlurBelajar } from "@/data/alur-belajar";
+import ScratchpadModal from "@/components/ScratchpadModal";
+import { speakEnglish, stopSpeaking } from "@/utils/englishSpeech";
 
-export default function HalamanBelajarInteraktif() {
+function HalamanBelajarInteraktifContent() {
   const params = useParams();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,17 +26,35 @@ export default function HalamanBelajarInteraktif() {
   const [stepAktif, setStepAktif] = useState(0); 
   const [indexSoalMini, setIndexSoalMini] = useState(0); 
   const [jawabanUser, setJawabanUser] = useState(null); 
-  const [feedback, setFeedback] = useState(null); 
+  const [feedback, setFeedback] = useState(null);
+  const [showScratchpad, setShowScratchpad] = useState(false);
+
+  const isEnglish = mapelSlug === "bahasa-inggris" || mapelSlug === "vocab";
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, [stepAktif, indexSoalMini]); 
 
   // Amankan jika stepAktif melebihi panjang array (misal reload)
   const kontenAktif = alurBelajar[stepAktif] || alurBelajar[0];
 
   // --- FUNGSI NAVIGASI (SAMA SEPERTI SEBELUMNYA) ---
   const handleNextStep = () => {
-    setStepAktif(stepAktif + 1);
-    setIndexSoalMini(0);
-    setFeedback(null);
-    setJawabanUser(null);
+    if (stepAktif < alurBelajar.length - 1) {
+      setStepAktif(stepAktif + 1);
+      setIndexSoalMini(0);
+      setFeedback(null);
+      setJawabanUser(null);
+    }
+  };
+
+  const handlePrevStep = () => {
+    if (stepAktif > 0) {
+      setStepAktif(stepAktif - 1);
+      setIndexSoalMini(0);
+      setFeedback(null);
+      setJawabanUser(null);
+    }
   };
 
   const handleJawab = (opsi, kunciJawaban) => {
@@ -62,16 +82,29 @@ export default function HalamanBelajarInteraktif() {
     <div className="min-h-screen bg-blue-50 flex flex-col font-sans">
       
       {/* HEADER NAVIGATION */}
-      <div className="bg-white px-6 py-4 shadow-sm flex items-center justify-between sticky top-0 z-10">
-        <Link href={`/modul/${mapelSlug}?kelas=${kelasAktif}`} className="flex items-center text-gray-500 hover:text-blue-600 font-bold transition">
+      <div className="bg-white px-6 py-4 shadow-sm flex items-center justify-between gap-2 sticky top-0 z-10">
+        <Link href={`/modul/${mapelSlug}?kelas=${kelasAktif}`} className="flex items-center text-gray-500 hover:text-blue-600 font-bold transition min-h-11">
           <ChevronLeft className="w-5 h-5 mr-1" />
           Kembali ke Modul
         </Link>
         <div className="text-blue-900 font-bold text-lg hidden md:block capitalize">
-           {babSlug.replace("-", " ")}: {kontenAktif.tipe === 'kuis' ? 'Latihan' : 'Materi'}
+           {babSlug.replace(/-/g, " ")}: {kontenAktif.tipe === 'kuis' ? 'Latihan' : 'Materi'}
         </div>
-        <div className="w-20"></div> 
+        <button
+          type="button"
+          onClick={() => setShowScratchpad(true)}
+          className="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3.5 py-2 rounded-xl font-bold text-sm transition cursor-pointer min-h-11"
+        >
+          <PenTool size={16} />
+          <span className="hidden sm:inline">Corat-coret</span>
+        </button>
       </div>
+
+      <ScratchpadModal
+        isOpen={showScratchpad}
+        onClose={() => setShowScratchpad(false)}
+        title={`Corat-coret — ${babSlug.replace(/-/g, " ")}`}
+      />
 
       {/* PROGRESS BAR */}
       <div className="w-full bg-gray-200 h-2">
@@ -97,10 +130,17 @@ export default function HalamanBelajarInteraktif() {
                 {kontenAktif.isi}
               </div>
 
-              <div className="flex justify-end">
+              <div className="flex justify-between gap-4">
+                <button
+                  onClick={handlePrevStep}
+                  disabled={stepAktif === 0}
+                  className={`px-6 py-4 rounded-2xl font-bold text-lg flex items-center gap-2 transition-all ${stepAktif === 0 ? "bg-gray-100 text-gray-300 cursor-not-allowed" : "bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer"}`}
+                >
+                  <ChevronLeft /> Sebelumnya
+                </button>
                 <button 
                   onClick={handleNextStep}
-                  className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-blue-200 shadow-lg hover:bg-blue-700 hover:scale-105 transition-all flex items-center gap-2"
+                  className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-blue-200 shadow-lg hover:bg-blue-700 hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   Lanjut <ChevronRight />
                 </button>
@@ -111,6 +151,18 @@ export default function HalamanBelajarInteraktif() {
           {/* 2. TAMPILAN KUIS */}
           {kontenAktif.tipe === "kuis" && (
             <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 relative overflow-hidden animate-in zoom-in-95 duration-300">
+              {(!kontenAktif.soal || kontenAktif.soal.length === 0) ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-500 font-bold mb-6">Latihan untuk sesi ini belum tersedia.</p>
+                  <button
+                    onClick={handleNextStep}
+                    className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition cursor-pointer"
+                  >
+                    Lanjut Materi ➔
+                  </button>
+                </div>
+              ) : (
+                <>
               <div className="flex justify-between items-center mb-8">
                  <span className="bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-sm font-bold">
                   ⚡ Latihan {indexSoalMini + 1} / {kontenAktif.soal.length}
@@ -121,15 +173,32 @@ export default function HalamanBelajarInteraktif() {
               {/* Data Soal Aktif */}
               {(() => {
                 const soalSaatIni = kontenAktif.soal[indexSoalMini];
+                if (!soalSaatIni) return null;
                 return (
                   <>
                     <div className="text-center mb-10">
-                      <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
+                      <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4 whitespace-pre-line">
                         {soalSaatIni.PERTANYAAN}
                       </h2>
+                      {isEnglish && (
+                        <div className="flex justify-center mb-4">
+                          <button
+                            type="button"
+                            onClick={() => speakEnglish(soalSaatIni.PERTANYAAN)}
+                            className="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-4 py-2 rounded-full text-sm font-bold transition cursor-pointer"
+                          >
+                            <Volume2 size={16} /> Dengarkan
+                          </button>
+                        </div>
+                      )}
                       {soalSaatIni.gambar && (
-                        <div className="flex justify-center mb-6 max-h-64 md:max-h-[400px] lg:max-h-[500px] overflow-hidden rounded-2xl border bg-white p-4 shadow-sm">
-                          <img src={soalSaatIni.gambar} alt="Pertanyaan" className="object-contain max-h-64 md:max-h-[400px] lg:max-h-[500px] w-auto" loading="lazy" />
+                        <div className="flex justify-center mb-6 overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+                          <img
+                            src={soalSaatIni.gambar}
+                            alt="Pertanyaan"
+                            style={{ maxHeight: "320px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+                            loading="lazy"
+                          />
                         </div>
                       )}
                     </div>
@@ -187,6 +256,8 @@ export default function HalamanBelajarInteraktif() {
                   {indexSoalMini < kontenAktif.soal.length - 1 ? "Soal Berikutnya" : "Lanjut Materi ➔"}
                 </button>
               </div>
+                </>
+              )}
             </div>
           )}
 
@@ -200,7 +271,7 @@ export default function HalamanBelajarInteraktif() {
               </p>
               
               {/* Cek apakah ini default (kosong) atau beneran selesai */}
-              {babSlug in databaseAlurBelajar ? (
+              {babSlug in databaseAlurBelajar && babSlug !== "default" && babSlug !== "classroom-objects" ? (
                 <Link href={`/modul/${mapelSlug}/${babSlug}/ujian`}>
                   <button className="w-full bg-yellow-400 text-yellow-900 text-xl font-black py-5 rounded-2xl shadow-yellow-200 shadow-xl hover:bg-yellow-300 hover:scale-105 transition-transform">
                     MULAI EVALUASI AKHIR 🚀
@@ -217,5 +288,13 @@ export default function HalamanBelajarInteraktif() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function HalamanBelajarInteraktif() {
+  return (
+    <Suspense fallback={<div className="h-screen flex items-center justify-center font-bold text-gray-400">Loading Materi...</div>}>
+      <HalamanBelajarInteraktifContent />
+    </Suspense>
   );
 }

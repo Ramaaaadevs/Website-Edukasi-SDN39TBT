@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="420" height="260" rx="18" fill="#ffffff"/>
+  
+  <text x="210" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#1e293b">Hitung jumlah kubus satuan!</text>
+  
+    <polygon points="177,132 204.52,117.6 232.04,132 204.52,146.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="177,132 204.52,146.4 204.52,178.4 177,164" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="204.52,146.4 232.04,132 232.04,164 204.52,178.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="205,146.5 232.52,132.1 260.04,146.5 232.52,160.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="205,146.5 232.52,160.9 232.52,192.9 205,178.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="232.52,160.9 260.04,146.5 260.04,178.5 232.52,192.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="233,161 260.52,146.6 288.04,161 260.52,175.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="233,161 260.52,175.4 260.52,207.4 233,193" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="260.52,175.4 288.04,161 288.04,193 260.52,207.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="149,146.5 176.52,132.1 204.04,146.5 176.52,160.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="149,146.5 176.52,160.9 176.52,192.9 149,178.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="176.52,160.9 204.04,146.5 204.04,178.5 176.52,192.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="177,161 204.52,146.6 232.04,161 204.52,175.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="177,161 204.52,175.4 204.52,207.4 177,193" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="204.52,175.4 232.04,161 232.04,193 204.52,207.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="205,175.5 232.52,161.1 260.04,175.5 232.52,189.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="205,175.5 232.52,189.9 232.52,221.9 205,207.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="232.52,189.9 260.04,175.5 260.04,207.5 232.52,221.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="177,100 204.52,85.6 232.04,100 204.52,114.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="177,100 204.52,114.4 204.52,146.4 177,132" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="204.52,114.4 232.04,100 232.04,132 204.52,146.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="205,114.5 232.52,100.1 260.04,114.5 232.52,128.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="205,114.5 232.52,128.9 232.52,160.9 205,146.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="232.52,128.9 260.04,114.5 260.04,146.5 232.52,160.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="233,129 260.52,114.6 288.04,129 260.52,143.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="233,129 260.52,143.4 260.52,175.4 233,161" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="260.52,143.4 288.04,129 288.04,161 260.52,175.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="149,114.5 176.52,100.1 204.04,114.5 176.52,128.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="149,114.5 176.52,128.9 176.52,160.9 149,146.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="176.52,128.9 204.04,114.5 204.04,146.5 176.52,160.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="177,129 204.52,114.6 232.04,129 204.52,143.4" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="177,129 204.52,143.4 204.52,175.4 177,161" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="204.52,143.4 232.04,129 232.04,161 204.52,175.4" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+    <polygon points="205,143.5 232.52,129.1 260.04,143.5 232.52,157.9" fill="#bbf7d0" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="205,143.5 232.52,157.9 232.52,189.9 205,175.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    <polygon points="232.52,157.9 260.04,143.5 260.04,175.5 232.52,189.9" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+  
+  <text x="210" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Panjang = 3 kubus, Lebar = 2 kubus, Tinggi = 2 kubus</text>
+
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="440" height="220" rx="18" fill="#ffffff"/>
+  
+  <text x="220" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">Berapa pecahan campurannya?</text>
+  <rect x="80" y="65" width="50" height="50" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/><rect x="132" y="65" width="50" height="50" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/><rect x="80" y="117" width="50" height="50" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/><rect x="132" y="117" width="50" height="50" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="220" y="128" text-anchor="middle" font-size="34" font-weight="900" fill="#1e293b">+</text>
+  <rect x="256" y="65" width="50" height="50" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/><rect x="308" y="65" width="50" height="50" rx="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/><rect x="256" y="117" width="50" height="50" rx="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/><rect x="308" y="117" width="50" height="50" rx="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="131" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">Gambar 1</text>
+  <text x="307" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">Gambar 2</text>
+
+</svg>

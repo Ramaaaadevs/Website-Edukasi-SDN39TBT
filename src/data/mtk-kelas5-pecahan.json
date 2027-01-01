@@ -418,5 +418,417 @@
     "D": 12,
     "JAWABAN BENAR": "C",
     "PEMBAHASAN": "Faktor 24: 1,2,3,4,6,8,12,24. Faktor 40: 1,2,4,5,8,10,20,40. FPB = 8."
+  },
+  {
+    "ID SOAL": 43,
+    "PERTANYAAN": "Bentuk desimal dari pecahan 3/4 adalah...",
+    "A": "0,25",
+    "B": "0,50",
+    "C": "0,75",
+    "D": "0,80",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Ubah penyebut menjadi 100: 3/4 = (3 × 25)/(4 × 25) = 75/100 = 0,75."
+  },
+  {
+    "ID SOAL": 44,
+    "PERTANYAAN": "Bentuk persen dari pecahan 2/5 adalah...",
+    "A": "20%",
+    "B": "25%",
+    "C": "40%",
+    "D": "50%",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Persen artinya per seratus. 2/5 × 100% = 200% / 5 = 40%."
+  },
+  {
+    "ID SOAL": 45,
+    "PERTANYAAN": "Ibu membeli 1/2 kg gula dan 3/4 kg tepung. Berapa kg total belanjaan Ibu?",
+    "A": "4/6 kg",
+    "B": "1 1/4 kg",
+    "C": "1 1/2 kg",
+    "D": "2 kg",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Samakan penyebut menjadi 4: 1/2 + 3/4 = 2/4 + 3/4 = 5/4 = 1 1/4 kg."
+  },
+  {
+    "ID SOAL": 46,
+    "PERTANYAAN": "Hasil dari 1 1/2 × 2/3 adalah...",
+    "A": "1",
+    "B": "1/2",
+    "C": "2/3",
+    "D": "3/2",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Ubah pecahan campuran ke biasa: 1 1/2 = 3/2. Lalu 3/2 × 2/3 = 6/6 = 1."
+  },
+  {
+    "ID SOAL": 47,
+    "PERTANYAAN": "Pecahan yang paling sederhana dari 12/18 adalah...",
+    "A": "6/9",
+    "B": "4/6",
+    "C": "2/3",
+    "D": "3/4",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "FPB dari 12 dan 18 adalah 6. Bagi pembilang dan penyebut dengan 6: (12÷6)/(18÷6) = 2/3."
+  },
+  {
+    "ID SOAL": 48,
+    "PERTANYAAN": "Rani memiliki pita sepanjang 3/4 meter. Ia memotongnya sepanjang 1/2 meter untuk bungkus kado. Sisa pita Rani adalah...",
+    "A": "1/4 meter",
+    "B": "2/4 meter",
+    "C": "1/3 meter",
+    "D": "2/2 meter",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "3/4 - 1/2 = 3/4 - 2/4 = 1/4 meter."
+  },
+  {
+    "ID SOAL": 49,
+    "PERTANYAAN": "Bentuk perbandingan paling sederhana dari 12 dan 16 adalah...",
+    "A": "2 : 3",
+    "B": "3 : 4",
+    "C": "4 : 5",
+    "D": "6 : 8",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Bagi kedua angka dengan FPB-nya yaitu 4. 12÷4 = 3 dan 16÷4 = 4, jadi 3 : 4."
+  },
+  {
+    "ID SOAL": 50,
+    "PERTANYAAN": "Perbandingan jumlah kelereng Edo dan Beni adalah 3 : 5. Jika jumlah kelereng mereka berdua 40 butir, berapa kelereng Edo?",
+    "A": "15 butir",
+    "B": "20 butir",
+    "C": "25 butir",
+    "D": "30 butir",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Total perbandingan = 3 + 5 = 8. Kelereng Edo = (3/8) × 40 = 15 butir."
+  },
+  {
+    "ID SOAL": 51,
+    "PERTANYAAN": "Perbandingan panjang dan lebar sebuah kebun adalah 4 : 3. Jika panjang kebun 20 meter, maka lebarnya adalah...",
+    "A": "12 meter",
+    "B": "15 meter",
+    "C": "16 meter",
+    "D": "18 meter",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "4 bagian = 20 meter, berarti 1 bagian = 5 meter. Lebar = 3 × 5 = 15 meter."
+  },
+  {
+    "ID SOAL": 52,
+    "PERTANYAAN": "Perbandingan dari 1 meter terhadap 50 cm adalah...",
+    "A": "1 : 50",
+    "B": "1 : 5",
+    "C": "2 : 1",
+    "D": "5 : 1",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Samakan satuan dulu: 1 meter = 100 cm. Maka 100 cm : 50 cm = 2 : 1."
+  },
+  {
+    "ID SOAL": 53,
+    "PERTANYAAN": "Jarak dua desa di peta adalah 6 cm, sedangkan jarak sebenarnya 12 km. Skala peta tersebut adalah...",
+    "A": "1 : 20.000",
+    "B": "1 : 200.000",
+    "C": "1 : 2.000.000",
+    "D": "1 : 120.000",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "12 km = 1.200.000 cm. Skala = Jarak peta : Jarak asli = 6 : 1.200.000 = 1 : 200.000."
+  },
+  {
+    "ID SOAL": 54,
+    "PERTANYAAN": "Skala sebuah denah adalah 1 : 500. Jika lebar halaman sekolah di denah 4 cm, berapa meter lebar sebenarnya?",
+    "A": "10 meter",
+    "B": "15 meter",
+    "C": "20 meter",
+    "D": "25 meter",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Lebar asli = 4 cm × 500 = 2.000 cm = 20 meter."
+  },
+  {
+    "ID SOAL": 55,
+    "PERTANYAAN": "Untuk membuat 2 gelas sirup manis dibutuhkan 4 sendok makan gula. Jika ingin membuat 5 gelas sirup yang sama manisnya, berapa sendok gula yang dibutuhkan?",
+    "A": "8 sendok",
+    "B": "9 sendok",
+    "C": "10 sendok",
+    "D": "12 sendok",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Setiap 1 gelas butuh 4 ÷ 2 = 2 sendok gula. Untuk 5 gelas butuh 5 × 2 = 10 sendok gula."
+  },
+  {
+    "ID SOAL": 56,
+    "PERTANYAAN": "Jarak rumah Dika ke sekolah 3 km. Jika digambar dengan skala 1 : 50.000, panjang garis pada peta adalah...",
+    "A": "3 cm",
+    "B": "5 cm",
+    "C": "6 cm",
+    "D": "8 cm",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "3 km = 300.000 cm. Jarak pada peta = 300.000 ÷ 50.000 = 6 cm."
+  },
+  {
+    "ID SOAL": 57,
+    "PERTANYAAN": "Sebuah kotak mainan berbentuk kubus dengan panjang rusuk 6 cm. Berapakah volumenya?",
+    "A": "36 cm³",
+    "B": "108 cm³",
+    "C": "216 cm³",
+    "D": "256 cm³",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Volume kubus = s × s × s = 6 × 6 × 6 = 216 cm³."
+  },
+  {
+    "ID SOAL": 58,
+    "PERTANYAAN": "Luas permukaan sebuah kubus yang panjang rusuknya 5 cm adalah...",
+    "A": "100 cm²",
+    "B": "125 cm²",
+    "C": "150 cm²",
+    "D": "175 cm²",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Kubus punya 6 sisi persegi. Luas permukaan = 6 × s × s = 6 × 5 × 5 = 150 cm²."
+  },
+  {
+    "ID SOAL": 59,
+    "PERTANYAAN": "Sebuah kardus berbentuk balok memiliki panjang 12 cm, lebar 8 cm, dan tinggi 5 cm. Volumenya adalah...",
+    "A": "420 cm³",
+    "B": "460 cm³",
+    "C": "480 cm³",
+    "D": "520 cm³",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Volume balok = p × l × t = 12 × 8 × 5 = 480 cm³."
+  },
+  {
+    "ID SOAL": 60,
+    "PERTANYAAN": "Bak air berbentuk kubus dengan panjang rusuk 10 dm diisi penuh air. Berapa liter air di dalamnya? (Ingat: 1 dm³ = 1 liter)",
+    "A": "100 liter",
+    "B": "500 liter",
+    "C": "1.000 liter",
+    "D": "10.000 liter",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Volume = 10 × 10 × 10 = 1.000 dm³. Karena 1 dm³ = 1 liter, isinya 1.000 liter."
+  },
+  {
+    "ID SOAL": 61,
+    "PERTANYAAN": "Berapakah jumlah sisi yang dimiliki oleh sebuah balok?",
+    "A": "4 sisi",
+    "B": "6 sisi",
+    "C": "8 sisi",
+    "D": "12 sisi",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Sama seperti kubus, balok memiliki 6 sisi, 12 rusuk, dan 8 titik sudut."
+  },
+  {
+    "ID SOAL": 62,
+    "PERTANYAAN": "Sebuah balok memiliki panjang 10 cm, lebar 5 cm, dan tinggi 4 cm. Berapa luas permukaan balok tersebut?",
+    "A": "180 cm²",
+    "B": "200 cm²",
+    "C": "220 cm²",
+    "D": "240 cm²",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Luas permukaan = 2 × (p×l + p×t + l×t) = 2 × (50 + 40 + 20) = 2 × 110 = 220 cm²."
+  },
+  {
+    "ID SOAL": 63,
+    "PERTANYAAN": "Hasil dari 6² + 4² adalah...",
+    "A": "40",
+    "B": "52",
+    "C": "64",
+    "D": "100",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "6² = 36 dan 4² = 16. Jika dijumlahkan: 36 + 16 = 52."
+  },
+  {
+    "ID SOAL": 64,
+    "PERTANYAAN": "Akar pangkat tiga dari 125 adalah...",
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Cek perkalian tiga kali: 5 × 5 × 5 = 125, jadi akar pangkat tiga dari 125 adalah 5."
+  },
+  {
+    "ID SOAL": 65,
+    "PERTANYAAN": "Lampu A menyala setiap 4 detik dan lampu B menyala setiap 6 detik. Jika sekarang keduanya menyala bersamaan, berapa detik lagi keduanya akan menyala bersamaan kembali?",
+    "A": "8 detik",
+    "B": "10 detik",
+    "C": "12 detik",
+    "D": "24 detik",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Soal jadwal bersamaan memakai KPK. KPK dari 4 dan 6 adalah 12, jadi 12 detik lagi."
+  },
+  {
+    "ID SOAL": 66,
+    "PERTANYAAN": "Ibu punya 18 jeruk dan 24 apel yang akan dibungkus ke beberapa kantong dengan jumlah yang sama banyak di setiap kantong. Paling banyak berapa kantong yang bisa dibuat?",
+    "A": "4 kantong",
+    "B": "6 kantong",
+    "C": "8 kantong",
+    "D": "12 kantong",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Membagi sama banyak terbanyak memakai FPB. Faktorisasi 18 = 2 × 3² dan 24 = 2³ × 3. FPB = 2 × 3 = 6 kantong."
+  },
+  {
+    "ID SOAL": 67,
+    "PERTANYAAN": "Faktorisasi prima dari 30 adalah...",
+    "A": "2 × 3 × 5",
+    "B": "2² × 5",
+    "C": "3 × 10",
+    "D": "2 × 15",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Bilangan prima penyusun 30 adalah 2, 3, dan 5 karena 2 × 3 × 5 = 30. (10 dan 15 bukan bilangan prima)."
+  },
+  {
+    "ID SOAL": 68,
+    "PERTANYAAN": "Bima les renang setiap 3 hari sekali, sedangkan Galih setiap 5 hari sekali. Jika hari ini mereka bertemu di kolam renang, berapa hari lagi mereka akan bertemu lagi?",
+    "A": "8 hari",
+    "B": "12 hari",
+    "C": "15 hari",
+    "D": "20 hari",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Cari KPK dari 3 dan 5. Karena keduanya bilangan prima, KPK = 3 × 5 = 15 hari."
+  },
+  {
+    "ID SOAL": 69,
+    "PERTANYAAN": "Manakah di bawah ini yang semuanya termasuk bilangan prima?",
+    "A": "2, 3, 5, 7",
+    "B": "1, 2, 3, 5",
+    "C": "2, 4, 6, 8",
+    "D": "3, 5, 7, 9",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Bilangan prima hanya habis dibagi 1 dan dirinya sendiri. 1, 4, 6, 8, dan 9 bukan bilangan prima."
+  },
+  {
+    "ID SOAL": 70,
+    "PERTANYAAN": "FPB dari 16 dan 24 adalah...",
+    "A": "4",
+    "B": "6",
+    "C": "8",
+    "D": "12",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Faktorisasi 16 = 2⁴ dan 24 = 2³ × 3. Ambil faktor yang sama dengan pangkat terkecil: FPB = 2³ = 8."
+  },
+  {
+    "ID SOAL": 71,
+    "PERTANYAAN": "Perhatikan gambar pizza berikut! Berapakah nilai pecahan dari bagian yang berwarna oranye?",
+    "gambar": "/images/soal-mtk/pecahan-pizza-3-8.svg",
+    "A": "3/5",
+    "B": "3/8",
+    "C": "5/8",
+    "D": "1/3",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Pizza dibagi menjadi 8 potong sama besar, dan yang berwarna oranye ada 3 potong. Jadi pecahannya adalah 3/8."
+  },
+  {
+    "ID SOAL": 72,
+    "PERTANYAAN": "Perhatikan batang pecahan berikut! Bentuk paling sederhana dari bagian yang berwarna biru adalah...",
+    "gambar": "/images/soal-mtk/pecahan-batang-4-6.svg",
+    "A": "2/3",
+    "B": "3/4",
+    "C": "1/3",
+    "D": "4/5",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Ada 4 kotak biru dari 6 kotak seluruhnya (4/6). Bagi pembilang dan penyebut dengan 2: 4/6 = 2/3."
+  },
+  {
+    "ID SOAL": 73,
+    "PERTANYAAN": "Perhatikan gabungan dua kotak berikut! Bilangan pecahan campuran yang ditunjukkan gambar adalah...",
+    "gambar": "/images/soal-mtk/pecahan-campuran-1-1-4.svg",
+    "A": "1 1/2",
+    "B": "1 3/4",
+    "C": "1 1/4",
+    "D": "2 1/4",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Kotak pertama terisi penuh (1 utuh) dan kotak kedua terisi 1 dari 4 bagian (1/4). Digabung menjadi 1 1/4."
+  },
+  {
+    "ID SOAL": 74,
+    "PERTANYAAN": "Perhatikan gambar dua lingkaran berikut! Tanda perbandingan yang tepat untuk menggantikan tanda ? adalah...",
+    "gambar": "/images/soal-mtk/pecahan-banding-lingkaran.svg",
+    "A": "> (lebih besar)",
+    "B": "< (lebih kecil)",
+    "C": "= (sama dengan)",
+    "D": "+ (ditambah)",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Pecahan A = 1/2 (2/4), sedangkan Pecahan B = 3/4. Jadi 1/2 lebih kecil daripada 3/4 (tanda <)."
+  },
+  {
+    "ID SOAL": 75,
+    "PERTANYAAN": "Perhatikan gambar peta jalur dua desa berikut! Berapakah jarak sebenarnya dari Desa A ke Desa B?",
+    "gambar": "/images/soal-mtk/skala-peta-desa.svg",
+    "A": "0,4 km",
+    "B": "4 km",
+    "C": "40 km",
+    "D": "400 km",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Jarak asli = 4 cm × 100.000 = 400.000 cm. Ubah ke km (dibagi 100.000) hasilnya 4 km."
+  },
+  {
+    "ID SOAL": 76,
+    "PERTANYAAN": "Perhatikan gambar bintang biru dan lingkaran merah berikut! Perbandingan paling sederhana bintang terhadap lingkaran adalah...",
+    "gambar": "/images/soal-mtk/perbandingan-bintang-lingkaran.svg",
+    "A": "4 : 5",
+    "B": "2 : 3",
+    "C": "3 : 2",
+    "D": "1 : 2",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Jumlah bintang = 4 dan lingkaran = 6. Perbandingan 4 : 6 disederhanakan (bagi 2) menjadi 2 : 3."
+  },
+  {
+    "ID SOAL": 77,
+    "PERTANYAAN": "Perhatikan gambar kubus berikut! Berapakah volume kubus tersebut?",
+    "gambar": "/images/soal-mtk/bangun-kubus-5cm.svg",
+    "A": "25 cm³",
+    "B": "75 cm³",
+    "C": "125 cm³",
+    "D": "150 cm³",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Volume kubus = s × s × s = 5 × 5 × 5 = 125 cm³."
+  },
+  {
+    "ID SOAL": 78,
+    "PERTANYAAN": "Perhatikan gambar balok berikut! Berapakah volume balok tersebut?",
+    "gambar": "/images/soal-mtk/bangun-balok-8x4x3.svg",
+    "A": "64 cm³",
+    "B": "84 cm³",
+    "C": "96 cm³",
+    "D": "112 cm³",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Volume balok = p × l × t = 8 × 4 × 3 = 96 cm³."
+  },
+  {
+    "ID SOAL": 79,
+    "PERTANYAAN": "Perhatikan gambar jaring-jaring berikut! Jika dilipat, bangun ruang apakah yang akan terbentuk?",
+    "gambar": "/images/soal-mtk/bangun-jaring-kubus.svg",
+    "A": "Balok",
+    "B": "Kubus",
+    "C": "Tabung",
+    "D": "Limas segitiga",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Jaring-jaring tersebut tersusun dari 6 buah persegi sama besar, jadi jika dilipat akan membentuk kubus."
+  },
+  {
+    "ID SOAL": 80,
+    "PERTANYAAN": "Perhatikan susunan kubus satuan berikut! Berapakah jumlah seluruh kubus satuan tersebut?",
+    "gambar": "/images/soal-mtk/bangun-kubus-satuan-3x2x2.svg",
+    "A": "7 kubus",
+    "B": "10 kubus",
+    "C": "12 kubus",
+    "D": "16 kubus",
+    "JAWABAN BENAR": "C",
+    "PEMBAHASAN": "Jumlah kubus satuan = panjang × lebar × tinggi = 3 × 2 × 2 = 12 kubus."
+  },
+  {
+    "ID SOAL": 81,
+    "PERTANYAAN": "Perhatikan pohon faktor bilangan 24 berikut! Angka yang tepat untuk mengisi lingkaran bertanda ? adalah...",
+    "gambar": "/images/soal-mtk/pohon-faktor-24.svg",
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "6",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Cabang di atasnya adalah 6 yang dibagi 2, sehingga 6 ÷ 2 = 3."
+  },
+  {
+    "ID SOAL": 82,
+    "PERTANYAAN": "Perhatikan faktorisasi prima pada gambar! Berapakah FPB dari 12 dan 18?",
+    "gambar": "/images/soal-mtk/fpb-faktorisasi-12-18.svg",
+    "A": "3",
+    "B": "6",
+    "C": "12",
+    "D": "36",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "FPB mengambil faktor yang sama dengan pangkat terkecil: 2¹ × 3¹ = 6."
   }
 ]

@@ -12,6 +12,7 @@ export default function HalamanPilihMapelUjian() {
     { slug: "komputer", judul: "Komputer", icon: "💻", warna: "from-purple-500 to-pink-500" },
     { slug: "bahasa-inggris", judul: "Bahasa Inggris", icon: "🇬🇧", warna: "from-blue-500 to-indigo-500" },
     { slug: "random", judul: "Random", icon: "🎲", warna: "from-yellow-500 to-red-500" },
+    { slug: "beregu", judul: "Kuis Beregu", icon: "🏆", warna: "from-amber-400 to-orange-500", href: "/beregu", desc: "Lomba 2–4 tim di depan kelas ➔" },
   ];
 
   return (
@@ -36,7 +37,7 @@ export default function HalamanPilihMapelUjian() {
           {daftarMapel.map((mapel) => (
             <Link 
               key={mapel.slug}
-              href={mapel.slug === "random" ? `/ujian/random/5` : `/ujian/${mapel.slug}`}
+              href={mapel.href || (mapel.slug === "random" ? `/ujian/random/5` : `/ujian/${mapel.slug}`)}
               className="group relative overflow-hidden bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 cursor-pointer h-64 flex flex-col justify-between"
             >
               {/* Background Gradient Circle */}
@@ -51,7 +52,7 @@ export default function HalamanPilihMapelUjian() {
                   {mapel.judul}
                 </h2>
                 <p className="text-gray-400 text-sm mt-2">
-                  {mapel.slug === "random" ? "Mulai Ujian ➔" : "Masuk ke pemilihan kelas ➔"}
+                  {mapel.desc || (mapel.slug === "random" ? "Mulai Ujian ➔" : "Masuk ke pemilihan kelas ➔")}
                 </p>
               </div>
             </Link>

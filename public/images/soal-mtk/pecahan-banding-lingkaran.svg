@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="460" height="250" rx="18" fill="#ffffff"/>
+  
+  <circle cx="120" cy="120" r="76" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/><path d="M 120 120 L 120.00 46.00 A 74 74 0 0 1 120.00 194.00 Z" fill="#3b82f6" stroke="#1e293b" stroke-width="2.5"/><path d="M 120 120 L 120.00 194.00 A 74 74 0 0 1 120.00 46.00 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="120" y="222" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">Pecahan A</text>
+  <circle cx="230" cy="120" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+  <text x="230" y="129" text-anchor="middle" font-size="26" font-weight="900" fill="#854d0e">?</text>
+  <circle cx="340" cy="120" r="76" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/><path d="M 340 120 L 340.00 46.00 A 74 74 0 0 1 414.00 120.00 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/><path d="M 340 120 L 414.00 120.00 A 74 74 0 0 1 340.00 194.00 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/><path d="M 340 120 L 340.00 194.00 A 74 74 0 0 1 266.00 120.00 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/><path d="M 340 120 L 266.00 120.00 A 74 74 0 0 1 340.00 46.00 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="340" y="222" text-anchor="middle" font-size="18" font-weight="800" fill="#9a3412">Pecahan B</text>
+
+</svg>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Trophy, CheckCircle, XCircle, Home, RotateCcw, FileText } from "lucide-react";
+import { Trophy, CheckCircle, XCircle, Home, RotateCcw, FileText, Download } from "lucide-react";
 // import Confetti from "react-confetti"; // Optional: Efek Konfeti (kalau belum install, hapus baris ini)
 
 export default function HalamanResult() {
@@ -11,26 +11,56 @@ export default function HalamanResult() {
   
   // STATE
   const [hasil, setHasil] = useState(null);
+  const [riwayat, setRiwayat] = useState([]);
   const [loading, setLoading] = useState(true);
 
-
   useEffect(() => {
-    // Ambil data dari LocalStorage dengan aman
     const dataDisimpan = localStorage.getItem("hasilUjian");
 
     if (dataDisimpan) {
-      // Jika data ada, simpan ke state
-      setHasil(JSON.parse(dataDisimpan));
-      setLoading(false);
-    } else {
-      // Jika data KOSONG, jangan langsung redirect! 
-      // Tunggu sebentar (500ms) siapa tau localStorage telat loading, baru redirect.
       const timer = setTimeout(() => {
-         router.replace("/"); // Redirect aman
+        try {
+          setHasil(JSON.parse(dataDisimpan));
+          const rawRiwayat = localStorage.getItem("riwayatNilai60Kuiz");
+          if (rawRiwayat) setRiwayat(JSON.parse(rawRiwayat));
+        } catch {
+          router.replace("/");
+          return;
+        }
+        setLoading(false);
+      }, 0);
+      return () => clearTimeout(timer);
+    } else {
+      const timer = setTimeout(() => {
+         router.replace("/");
       }, 500);
       return () => clearTimeout(timer);
     }
   }, [router]);
+
+  const handleDownloadCsv = () => {
+    const header = "Nama,Mapel,Kelas,Nilai,Benar,Total Soal,Tanggal\n";
+    const rows = riwayat
+      .map((r) =>
+        [
+          `"${String(r.nama || "Siswa").replace(/"/g, '""')}"`,
+          r.mapelSlug || "-",
+          r.kelasId || "-",
+          r.nilai,
+          r.benar,
+          r.totalSoal,
+          r.tanggal ? new Date(r.tanggal).toLocaleString("id-ID") : "-",
+        ].join(",")
+      )
+      .join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rekap-nilai-60kuiz.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   // TAMPILAN LOADING (Penting agar tidak kedip lalu redirect)
   if (loading) {
@@ -55,6 +85,12 @@ export default function HalamanResult() {
     : "Jangan menyerah, coba pelajari materinya lagi ya.";
   const warnaNilai = isLulus ? "text-green-600" : "text-orange-500";
   const bgNilai = isLulus ? "bg-green-50 border-green-200" : "bg-orange-50 border-orange-200";
+
+  const retryHref = hasil.sumber === "evaluasi" && hasil.mapelSlug && hasil.babSlugRaw
+    ? `/modul/${hasil.mapelSlug}/${hasil.babSlugRaw}/ujian`
+    : hasil.mapelSlug
+      ? `/ujian/${hasil.mapelSlug}/${hasil.kelasId || 5}`
+      : "/ujian";
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans flex items-center justify-center p-6">
@@ -82,6 +118,11 @@ export default function HalamanResult() {
            <h1 className="text-3xl md:text-4xl font-black text-[#2E2856] mb-2">
              {pesan}
            </h1>
+           {hasil.namaPeserta && (
+             <p className="inline-block bg-blue-50 text-blue-700 border border-blue-200 px-4 py-1 rounded-full font-bold text-sm mb-3">
+               Peserta: {hasil.namaPeserta}
+             </p>
+           )}
            <p className="text-gray-500 text-lg mb-8 max-w-md mx-auto">
              {subPesan}
            </p>
@@ -107,7 +148,7 @@ export default function HalamanResult() {
            {/* Tombol Aksi */}
            <div className="flex flex-col md:flex-row gap-3 justify-center">
               <Link 
-                href="/ujian" 
+                href={retryHref}
                 className="flex items-center justify-center gap-2 bg-gray-100 text-gray-600 px-6 py-3 rounded-xl font-bold hover:bg-gray-200 transition"
               >
                 <RotateCcw size={18}/> Coba Lagi
@@ -133,6 +174,41 @@ export default function HalamanResult() {
               Mapel: <span className="font-bold capitalize text-gray-600">{hasil.mapelSlug ? hasil.mapelSlug.replace(/-/g, " ") : "-"}</span> • 
               Bab: <span className="font-bold capitalize text-gray-600">{hasil.babSlug ? hasil.babSlug.replace(/-/g, " ") : "-"}</span>
            </div>
+
+           {/* Papan Skor Lokal (Top 5 Mapel Ini) */}
+           {riwayat.length > 0 && (() => {
+              const topList = riwayat
+                .filter((r) => r.mapelSlug === hasil.mapelSlug)
+                .sort((a, b) => b.nilai - a.nilai)
+                .slice(0, 5);
+              if (topList.length === 0) return null;
+              return (
+                <div className="mt-6 text-left bg-blue-50/70 rounded-2xl p-4 border border-blue-100">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h2 className="font-black text-blue-900 text-sm">🏆 Skor Terbaik Lokal ({hasil.mapelSlug?.replace(/-/g, " ")})</h2>
+                    <button
+                      type="button"
+                      onClick={handleDownloadCsv}
+                      className="inline-flex items-center gap-1 text-xs font-bold bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 px-3 py-1.5 rounded-lg cursor-pointer transition"
+                    >
+                      <Download size={13} /> Unduh CSV
+                    </button>
+                  </div>
+                  <ol className="space-y-1.5">
+                    {topList.map((item, i) => (
+                      <li key={`${item.tanggal}-${i}`} className="flex items-center justify-between bg-white px-3 py-2 rounded-xl text-sm border border-blue-100/80">
+                        <span className="font-bold text-gray-700 truncate">
+                          #{i + 1} {item.nama || "Siswa"}
+                        </span>
+                        <span className="font-black text-blue-700 shrink-0 ml-2">
+                          {item.nilai} <span className="text-xs font-bold text-gray-400">({item.benar}/{item.totalSoal})</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              );
+           })()}
 
         </div>
 

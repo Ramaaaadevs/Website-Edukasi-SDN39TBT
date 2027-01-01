@@ -165,7 +165,7 @@
     "C": "Evaporasi",
     "D": "Infiltrasi",
     "JAWABAN BENAR": "C",
-    "PEMBAhasan": "Evaporasi adalah proses penguapan zat cair (air laut/sungai) menjadi gas (uap air) akibat radiasi energi panas matahari."
+    "PEMBAHASAN": "Evaporasi adalah proses penguapan zat cair (air laut/sungai) menjadi gas (uap air) akibat radiasi energi panas matahari."
   },
   {
     "ID SOAL": 17,
@@ -301,7 +301,7 @@
     "C": "Cermin cekung",
     "D": "Cermin ganda",
     "JAWABAN BENAR": "B",
-    "PEMBAhasan": "Cermin cembung bersifat menyebarkan cahaya (divergen) dan bayangan yang dihasilkan selalu diperkecil, sehingga area luar yang ditangkap cermin jadi lebih luas."
+    "PEMBAHASAN": "Cermin cembung bersifat menyebarkan cahaya (divergen) dan bayangan yang dihasilkan selalu diperkecil, sehingga area luar yang ditangkap cermin jadi lebih luas."
   },
   {
     "ID SOAL": 30,
@@ -532,7 +532,7 @@
     "C": "Saluran eustachius",
     "D": "Rumah siput (Koklea)",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Membran timpani berupa selaput tipis yang bergetar sensitif saat terkena fluktuasi tekanan gelombang udara akustik."
+    "PEMBAHASAN": "Gendang telinga adalah selaput tipis yang bergetar saat terkena suara, lalu meneruskan getaran itu ke telinga bagian dalam agar kita bisa mendengar."
   },
   {
     "ID SOAL": 52,
@@ -652,13 +652,13 @@
   },
   {
     "ID SOAL": 63,
-    "PERTANYAAN": "Organel sel tumbuhan yang mengandung zat hijau daun (klorofil) tempat berlangsungnya sintesis glukosa fotosintesis disebut...",
-    "A": "Mitokondria",
-    "B": "Kloroplas",
-    "C": "Vakuola makanan",
-    "D": "Dinding sel selulosa",
+    "PERTANYAAN": "Bagian tumbuhan hijau yang menjadi tempat utama terjadinya fotosintesis (membuat makanan sendiri) adalah...",
+    "A": "Akar",
+    "B": "Daun",
+    "C": "Biji",
+    "D": "Kulit batang",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Kloroplas merupakan plastida fungsional sel tumbuhan penampung klorofil pigmen penangkap gelombang energi foton cahaya."
+    "PEMBAHASAN": "Daun mengandung zat hijau daun (klorofil) yang menangkap cahaya matahari untuk mengolah air dan karbon dioksida menjadi makanan."
   },
   {
     "ID SOAL": 64,
@@ -673,13 +673,13 @@
   },
   {
     "ID SOAL": 65,
-    "PERTANYAAN": "Kekurangan asupan zat besi (Fe) dalam jangka panjang memicu gangguan produksi hemoglobin darah yang dikenal sebagai penyakit...",
-    "A": "Leukemia",
+    "PERTANYAAN": "Penyakit kurang darah yang sering membuat tubuh terasa lemas dan wajah pucat karena kurang zat besi disebut...",
+    "A": "Batuk pilek",
     "B": "Anemia",
-    "C": "Hipertensi",
-    "D": "Hemofilia",
+    "C": "Sariawan",
+    "D": "Maag",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Anemia ditandai oleh rendahnya hitung eritrosit atau kadar hemoglobin sehat, memicu keluhan tubuh cepat lemas dan pucat akibat hipoksia jaringan."
+    "PEMBAHASAN": "Anemia terjadi saat sel darah merah atau zat besi di tubuh kurang, sehingga oksigen tidak tersalur dengan baik dan tubuh mudah lelah."
   },
   {
     "ID SOAL": 66,
@@ -694,13 +694,13 @@
   },
   {
     "ID SOAL": 67,
-    "PERTANYAAN": "Kelompok hewan vertebrata yang memiliki jantung beruang empat dengan sekat yang belum sempurna dan berdarah dingin (Poikiloterm) adalah...",
+    "PERTANYAAN": "Manakah kelompok hewan bertulang belakang yang biasanya memiliki kulit bersisik dan berkembang biak dengan bertelur (seperti buaya dan kadal)?",
     "A": "Mamalia",
     "B": "Reptilia",
-    "C": "Aves burung",
-    "D": "Amfibi katak",
+    "C": "Burung",
+    "D": "Ikan",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Jantung reptil (seperti buaya, kadal) memiliki dua serambi dan dua bilik, namun sekat di antara bilik kiri dan kanan belum menutup sempurna (*foramen panizzae*)."
+    "PEMBAHASAN": "Reptilia seperti buaya, kadal, dan ular memiliki kulit bersisik serta bernapas dengan paru-paru."
   },
   {
     "ID SOAL": 68,
@@ -753,28 +753,28 @@
     "C": "Cahaya merambat melingkar wadah",
     "D": "Cahaya menghasilkan gelombang mekanik",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Benda transparan melewatkan seluruh foton transmisi cahaya, sedangkan objek opak (gelap) menyerap dan memantulkan berkas foton sehingga menghasilkan bayangan."
+    "PEMBAHASAN": "Benda bening seperti kaca meneruskan cahaya sehingga bayangan di belakangnya tetap terang, sedangkan benda gelap menghalangi cahaya."
   },
   {
     "ID SOAL": 73,
-    "PERTANYAAN": "Gangguan pencernaan akibat infeksi bakteri *Vibrio cholerae* yang ditandai dengan buang air besar cair terus-menerus dan dehidrasi berat dinamakan...",
-    "A": "Mag",
-    "B": "Kolera",
-    "C": "Apendisitis",
-    "D": "Sembelit (Konstipasi)",
+    "PERTANYAAN": "Gangguan pencernaan berupa buang air besar cair terus-menerus karena makanan atau minuman yang kurang bersih disebut...",
+    "A": "Maag",
+    "B": "Diare",
+    "C": "Sariawan",
+    "D": "Sembelit",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Toksin bakteri kolera menyerang enterosit dinding usus halus, memicu pelepasan cairan elektrolit besar-besaran ke lumen usus yang keluar sebagai diare akut."
+    "PEMBAHASAN": "Diare membuat tubuh banyak kehilangan cairan. Cara mencegahnya dengan mencuci tangan sebelum makan dan menjaga kebersihan air minum."
   },
   {
     "ID SOAL": 74,
-    "PERTANYAAN": "Perhatikan gambar alat pencernaan burung dara di bawah ini!\n\nBagian berlabel panah berupa kantong otot tebal tempat menggerus biji-bijian dengan bantuan batu kerikil kecil disebut...",
+    "PERTANYAAN": "Perhatikan gambar saluran pencernaan burung di bawah ini!\n\nBurung tidak memiliki gigi untuk mengunyah makanan. Pada gambar tersebut, bagian berlabel panah berfungsi untuk...",
     "gambar": "/images/soal-ipa/pencernaan-burung.webp",
-    "A": "Tembolok",
-    "B": "Empedal (Gizzard)",
-    "C": "Proventrikulus",
-    "D": "Kloaka",
-    "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Empedal memiliki dinding maskular tebal mekanis dibantu batu pasir kecil kerikil (*gastrolit*) untuk menghancurkan cangkang pakan biji keras."
+    "A": "Menghancurkan biji-bijian agar halus",
+    "B": "Memompa darah ke seluruh tubuh",
+    "C": "Mengatur pernapasan burung",
+    "D": "Menghasilkan telur",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Karena tidak bergigi, burung punya kantong berotot bernama empedal untuk menghaluskan biji-bijian dengan bantuan kerikil kecil yang ikut tertelan."
   },
   {
     "ID SOAL": 75,
@@ -788,14 +788,14 @@
   },
   {
     "ID SOAL": 76,
-    "PERTANYAAN": "Perhatikan gambar penampang ginjal manusia di bawah ini!\n\nBagian korteks luar tempat jutaan saringan nefron darah berfungsi memproduksi urine primer melalui proses...",
+    "PERTANYAAN": "Perhatikan gambar ginjal manusia di bawah ini!\n\nTugas utama ginjal di dalam tubuh kita adalah...",
     "gambar": "/images/soal-ipa/anatomi-ginjal.webp",
-    "A": "Filtrasi (Penyaringan)",
-    "B": "Reabsorpsi (Penyerapan kembali)",
-    "C": "Augmentasi (Pengeluaran zat)",
-    "D": "Ekskresi cairan empedu",
+    "A": "Menyaring darah dan membuang zat sisa lewat urine",
+    "B": "Memompa darah ke seluruh tubuh",
+    "C": "Mencerna makanan menjadi energi",
+    "D": "Menyimpan udara saat bernapas",
     "JAWABAN BENAR": "A",
-    "PEMBAHASAN": "Filtrasi glomerulus di korteks ginjal menyaring air, glukosa, asam amino, urea, garam melewati simpai bowman menghasilkan filtrat glomerulus (urine primer)."
+    "PEMBAHASAN": "Ginjal menyaring kotoran dari darah dan mengeluarkannya bersama kelebihan air dalam bentuk urine (air seni)."
   },
   {
     "ID SOAL": 77,
@@ -862,24 +862,24 @@
   },
   {
     "ID SOAL": 83,
-    "PERTANYAAN": "Organel sel hewan yang memiliki peran penting sebagai pusat respirasi sel penghasil energi ATP seluler adalah...",
-    "A": "Lisosom",
-    "B": "Mitokondria",
-    "C": "Badan golgi",
-    "D": "Retikulum endoplasma",
+    "PERTANYAAN": "Zat gizi utama yang memberi kita tenaga untuk belajar, berjalan, dan bermain sehari-hari adalah...",
+    "A": "Air putih",
+    "B": "Karbohidrat",
+    "C": "Vitamin C",
+    "D": "Garam",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Mitokondria mengoksidasi senyawa glukosa metabolit via siklus krebs transpor elektron fosforilasi menghasilkan molekul berenergi tinggi ATP."
+    "PEMBAHASAN": "Karbohidrat (seperti nasi, roti, kentang, dan singkong) adalah sumber energi utama bagi tubuh."
   },
   {
     "ID SOAL": 84,
-    "PERTANYAAN": "Perhatikan gambar instrumen uji laboratorium makanan berikut!\n\nKetika bahan makanan ditetesi larutan iodium/lugol berubah warna menjadi biru kehitaman gelap, membuktikan makanan tersebut mengandung...",
+    "PERTANYAAN": "Perhatikan gambar percobaan makanan berikut!\n\nJika nasi atau roti ditetesi cairan penguji lalu warnanya berubah menjadi biru kehitaman, artinya makanan itu mengandung...",
     "gambar": "/images/soal-ipa/uji-amilum.webp",
-    "A": "Zat protein alami",
-    "B": "Zat amilum (Karbohidrat/Tepung)",
-    "C": "Zat lemak jenuh",
-    "D": "Zat glukosa murni",
+    "A": "Protein",
+    "B": "Zat tepung (Karbohidrat)",
+    "C": "Lemak",
+    "D": "Vitamin",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Reaksi kompleks poliodida amilum mengikat molekul iodin masuk rongga heliks amilosa mengubah struktur serapan cahaya menjadi biru tua pekat."
+    "PEMBAHASAN": "Perubahan warna menjadi biru kehitaman adalah tanda bahwa makanan mengandung zat tepung atau karbohidrat, seperti nasi, kentang, dan roti."
   },
   {
     "ID SOAL": 85,
@@ -893,14 +893,14 @@
   },
   {
     "ID SOAL": 86,
-    "PERTANYAAN": "Perhatikan gambar organ pendengaran bagian dalam manusia berikut!\n\nStruktur anatomi menyerupai cangkang rumah siput nomor 3 tempat sel rambut reseptor akustik berada dinamakan...",
+    "PERTANYAAN": "Perhatikan gambar telinga bagian dalam berikut!\n\nBagian berbentuk seperti rumah siput pada nomor 3 berfungsi untuk...",
     "gambar": "/images/soal-ipa/anatomi-telinga.webp",
-    "A": "Saluran setengah lingkaran semicircular",
-    "B": "Membran timpani luar",
-    "C": "Koklea (Rumah Siput)",
-    "D": "Tulang martus incus",
-    "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Koklea penampung organ korti mengubah energi mekanik getaran cairan endolimfa menjadi impuls listrik saraf auditori menuju otak pusat."
+    "A": "Menangkap suara dari luar telinga",
+    "B": "Mengubah getaran suara menjadi sinyal ke otak",
+    "C": "Menghasilkan cairan kotoran telinga",
+    "D": "Mengatur masuknya cahaya",
+    "JAWABAN BENAR": "B",
+    "PEMBAHASAN": "Bagian rumah siput (koklea) meneruskan getaran suara menjadi sinyal yang dikirim ke otak sehingga kita mengenali bunyi."
   },
   {
     "ID SOAL": 87,
@@ -910,7 +910,7 @@
     "C": "Ikan mas dan udang karang",
     "D": "Cumi-cumi dan bintang laut",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Lumba-lumba dan paus bukan kelompok pisces melainkan mamalia cetacea bermandikan paru-paru, melesat ke atas mengambil napas via lubang sembur (*blowhole*)."
+    "PEMBAHASAN": "Lumba-lumba dan paus bukan kelompok pisces melainkan mamalia cetacea bermandikan paru-paru, melesat ke atas mengambil napas via lubang sembur (blowhole)."
   },
   {
     "ID SOAL": 88,
@@ -931,7 +931,7 @@
     "C": "Nitrogen cair oksida",
     "D": "Uap air murni H2O",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Karbon monoksida memiliki afinitas ikatan kimiawi 200 kali lipat lebih kuat mengikat hemoglobin membentuk karboksihemoglobin memicu asfiksia fatal."
+    "PEMBAHASAN": "Gas karbon monoksida dari asap knalpot sangat berbahaya jika terhirup karena menghalangi darah membawa oksigen ke seluruh tubuh."
   },
   {
     "ID SOAL": 90,
@@ -946,13 +946,13 @@
   },
   {
     "ID SOAL": 91,
-    "PERTANYAAN": "Jenis batuan sedimen yang terbentuk dari endapan cangkang organisme laut purba mikroskopis kaya kalsium karbonat adalah...",
-    "A": "Batu apung vulkanik",
-    "B": "Batu kapur (Gamping)",
-    "C": "Batu obsidian kaca",
-    "D": "Batu basal hitam",
+    "PERTANYAAN": "Batuan alam berwarna putih keabu-abuan yang sering dimanfaatkan untuk bahan bangunan dan membuat kapur tulis adalah...",
+    "A": "Batu apung",
+    "B": "Batu kapur",
+    "C": "Batu kaca",
+    "D": "Pasir besi",
     "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Batu kapur terbentuk dari akumulasi cangkang kalsit koral alga foraminifera sedimen karbonat laut dangkal hangat jutaan tahun."
+    "PEMBAHASAN": "Batu kapur banyak dipakai sebagai bahan pembuatan semen, campuran bangunan, dan kapur."
   },
   {
     "ID SOAL": 92,
@@ -998,14 +998,14 @@
   },
   {
     "ID SOAL": 96,
-    "PERTANYAAN": "Perhatikan grafik organ ekskresi kulit manusia penampang melintang berikut!\n\nKelenjar keringat yang memproduksi keringat untuk menurunkan suhu tubuh berlebih ditunjukkan oleh nomor...",
+    "PERTANYAAN": "Perhatikan gambar lapisan kulit manusia berikut!\n\nBagian nomor 2 (kelenjar keringat) memiliki manfaat penting bagi tubuh, yaitu...",
     "gambar": "/images/soal-ipa/anatomi-kulit.webp",
-    "A": "1 (Epidermis atas)",
-    "B": "2 (Saluran kelenjar keringat)",
-    "C": "3 (Akar batang rambut)",
-    "D": "4 (Kelenjar minyak sebum)",
-    "JAWABAN BENAR": "B",
-    "PEMBAHASAN": "Kelenjar keringat (*glandula sudorifera*) bermuara di kulit dermis berbentuk pipa melingkar menyerap sisa air garam urea darah untuk dibuang lewat pori."
+    "A": "Membuat keringat untuk membantu mendinginkan tubuh",
+    "B": "Mengalirkan makanan ke lambung",
+    "C": "Membentuk tulang jari",
+    "D": "Menghasilkan oksigen",
+    "JAWABAN BENAR": "A",
+    "PEMBAHASAN": "Saat tubuh kepanasan atau habis berolahraga, kelenjar keringat mengeluarkan keringat agar suhu tubuh kembali sejuk."
   },
   {
     "ID SOAL": 97,
@@ -1019,14 +1019,14 @@
   },
   {
     "ID SOAL": 98,
-    "PERTANYAAN": "Perhatikan infografis piramida makanan ekosistem padang rumput berikut!\n\nMenurut hukum aliran transfer energi trofik, jumlah biomassa dan total pasokan energi paling besar melimpah terdapat pada tingkatan...",
+    "PERTANYAAN": "Perhatikan gambar piramida makanan berikut!\n\nPada piramida makanan, kelompok makhluk hidup yang jumlahnya paling banyak dan berada di bagian paling bawah adalah...",
     "gambar": "/images/soal-ipa/piramida-makanan.webp",
-    "A": "Konsumen puncak III",
-    "B": "Konsumen sekunder II",
-    "C": "Produsen dasar tingkat T1 (Rumput tumbuhan)",
-    "D": "Mikroba pengurai tanah",
+    "A": "Elang (pemangsa puncak)",
+    "B": "Ular",
+    "C": "Tumbuhan hijau (produsen)",
+    "D": "Katak",
     "JAWABAN BENAR": "C",
-    "PEMBAHASAN": "Produsen (tingkat dasar trofik piramida) menampung energi fiksasi matahari penuh mula-mula sebelum terdisipasi 90% hilang tiap lompatan rantai makanan."
+    "PEMBAHASAN": "Tumbuhan hijau (produsen) selalu menempati dasar piramida dan jumlahnya paling banyak karena menjadi sumber makanan bagi hewan lainnya."
   },
   {
     "ID SOAL": 99,

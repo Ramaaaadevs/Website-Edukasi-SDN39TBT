@@ -1,76 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { Suspense } from "react";
 import { useSearchParams, useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-
-// CUSTOM SELECT COMPONENT FOR HIGH-QUALITY DROPDOWNS
-function CustomSelect({ value, options, onChange, themeColor = "blue", compact = false }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const activeOption = options.find((opt) => opt.value === value) || options[0];
-
-  const hoverBg = themeColor === "blue" ? "hover:bg-blue-50 text-blue-900" : "hover:bg-orange-50 text-orange-900";
-  const activeBg = themeColor === "blue" ? "bg-blue-600 text-white" : "bg-orange-500 text-white";
-
-  return (
-    <div className="relative w-full text-left select-none text-gray-800" ref={containerRef}>
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className={`w-full bg-white border-2 rounded-xl flex items-center justify-between font-bold text-xs md:text-sm text-gray-700 shadow-sm hover:shadow transition-all duration-200 cursor-pointer ${
-          compact ? "py-2 px-3" : "py-3 px-4"
-        } ${
-          isOpen ? (themeColor === "blue" ? "border-blue-500 ring-2 ring-blue-100" : "border-orange-500 ring-2 ring-orange-100") : "border-gray-200"
-        }`}
-      >
-        <span className="truncate">{activeOption?.label || ""}</span>
-        <svg
-          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${isOpen ? "transform rotate-180" : ""}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      {isOpen && (
-        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-100 rounded-2xl shadow-xl py-1 overflow-hidden max-h-60 overflow-y-auto">
-          {options.map((option) => {
-            const isSelected = option.value === value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-                className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
-                  isSelected ? activeBg : `text-gray-600 ${hoverBg}`
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
+import CustomSelect from "@/components/CustomSelect";
 
 // ==========================================
 // 1. DATA (Database Materi)
@@ -187,7 +120,42 @@ const databaseMateri = {
         deskripsi: "Tata bahasa (Tenses), kesehatan, dan pengetahuan umum.",
         icon: "🧠", 
         warnaIcon: "text-purple-500 bg-purple-50",
-        kelas: [5]
+        kelas: [5, 6]
+      }
+    ]
+  },
+  "komputer": {
+    judul: "Komputer",
+    deskripsi: "Belajar berpikir rapi, mengetik, dan aman berinternet!",
+    gradient: "from-sky-500 to-indigo-600",
+    iconUtama: "💻",
+    topik: [
+      {
+        id: 1,
+        judul: "Berpikir Komputasional",
+        slug: "berpikir-komputasional",
+        deskripsi: "Belajar memecah masalah, mencari pola, abstraksi, dan menyusun algoritma.",
+        icon: "🧩",
+        warnaIcon: "text-blue-600 bg-blue-50",
+        kelas: [5, 6]
+      },
+      {
+        id: 2,
+        judul: "Pengolah Kata (Ms. Word)",
+        slug: "pengolah-kata",
+        deskripsi: "Mengenal Bold, Italic, Underline, perataan teks, dan tombol cepat di Word.",
+        icon: "📝",
+        warnaIcon: "text-indigo-600 bg-indigo-50",
+        kelas: [5, 6]
+      },
+      {
+        id: 3,
+        judul: "Excel & Internet Aman",
+        slug: "angka-internet",
+        deskripsi: "Dasar tabel & rumus Excel, perangkat komputer, serta tips aman di internet.",
+        icon: "🛡️",
+        warnaIcon: "text-teal-600 bg-teal-50",
+        kelas: [5, 6]
       }
     ]
   },

@@ -10,14 +10,15 @@ export default function Beranda() {
 
   useEffect(() => {
     // Cek apakah user sudah pernah melihat popup pembaruan ini
-    // const hasSeen = localStorage.getItem("hasSeenMaintenancePopup");
-    // if (!hasSeen) {
-      setShowPopup(true);
-    // }
+    const hasSeen = localStorage.getItem("hasSeenMaintenancePopupV2");
+    if (!hasSeen) {
+      const timer = setTimeout(() => setShowPopup(true), 0);
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   const handleClosePopup = () => {
-    localStorage.setItem("hasSeenMaintenancePopup", "true");
+    localStorage.setItem("hasSeenMaintenancePopupV2", "true");
     setShowPopup(false);
   };
 
@@ -46,47 +47,58 @@ export default function Beranda() {
               </p>
 
               <div className="space-y-4">
-                {/* Poin 1: Gambar Soal */}
+                {/* Poin 1: Kuis Beregu */}
+                <div className="flex gap-3 items-start">
+                  <div className="bg-amber-100 text-amber-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
+                    🏆
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Fitur Baru: Kuis Beregu</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Sekarang bisa lomba seru antartim dengan 3 pilihan mode: Bergantian (2–4 tim), Rebutan, dan Lomba Cepat kanan–kiri lengkap dengan pilihan jawaban teracak, podium pemenang, dan konfeti otomatis.</p>
+                  </div>
+                </div>
+
+                {/* Poin 2: Mapel Komputer & Bank Soal Baru */}
                 <div className="flex gap-3 items-start">
                   <div className="bg-blue-100 text-blue-600 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
-                    🖼️
+                    💻
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Gambar Soal Lebih Besar & Jelas</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Gambar diagram dan ilustrasi soal (terutama pelajaran IPA) sekarang tampil lebih besar dan tajam di layar TV maupun komputer.</p>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Mapel Komputer Lengkap & Soal Bergambar</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi dan kuis Komputer kini sudah tersedia (Berpikir Komputasional, Ms. Word, Excel & Internet Aman). Soal Matematika juga ditambah diagram bergambar dan sebagian ikut masuk ke mode Random.</p>
                   </div>
                 </div>
 
-                {/* Poin 2: Akurasi KJ */}
-                <div className="flex gap-3 items-start">
-                  <div className="bg-yellow-100 text-yellow-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
-                    📝
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Soal & Kunci Jawaban Lebih Tepat</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Penambahan kuis baru serta perbaikan kunci jawaban latihan matematika, IPA, dan Bahasa Inggris.</p>
-                  </div>
-                </div>
-
-                {/* Poin 3: Kelancaran */}
+                {/* Poin 3: Materi & Bahasa Lebih Pas untuk SD */}
                 <div className="flex gap-3 items-start">
                   <div className="bg-green-100 text-green-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
+                    📚
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Materi & Soal Lebih Mudah Dipahami</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Materi Pecahan dilengkapi gambar pizza dan batang, bab Reading & Grammar Bahasa Inggris sudah lengkap dengan tombol Dengarkan, dan beberapa soal IPA yang terlalu sulit sudah disederhanakan untuk kelas 5 & 6.</p>
+                  </div>
+                </div>
+
+                {/* Poin 4: Corat-coret & Tampilan Kelas */}
+                <div className="flex gap-3 items-start">
+                  <div className="bg-purple-100 text-purple-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
+                    ✏️
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Papan Corat-coret & Kontrol Layar Kelas</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Tersedia papan corat-coret langsung di layar (termasuk di kotak masing-masing tim saat Lomba Cepat), daftar nomor soal selalu tampil, Mode Diskusi Kelas, serta tombol ukuran teks A/A+ dan Layar Penuh.</p>
+                  </div>
+                </div>
+
+                {/* Poin 5: Stabilitas & Rekap Nilai */}
+                <div className="flex gap-3 items-start">
+                  <div className="bg-teal-100 text-teal-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
                     ⚡
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Aplikasi Lebih Lancar & Stabil</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Belajar dan kuis berjalan lebih mulus dan stabil bebas hambatan saat melihat hasil belajar akhir di SmartTV, Laptop, dan HP.</p>
-                  </div>
-                </div>
-
-                {/* Poin 4: Kustomisasi Ujian */}
-                <div className="flex gap-3 items-start">
-                  <div className="bg-purple-100 text-purple-700 w-9 h-9 rounded-full flex items-center justify-center text-lg shrink-0 font-bold shadow-sm">
-                    ⏱️
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Atur Jumlah Soal & Waktu Ujian Akhir</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Kamu bisa bebas memilih total soal yang akan keluar dan durasi waktu ujian sebelum ujian akhir dimulai.</p>
+                    <h4 className="font-extrabold text-[#2E2856] text-sm md:text-base">Lebih Lancar, Aman & Ada Rekap Nilai</h4>
+                    <p className="text-xs md:text-sm text-gray-500 mt-0.5">Progres ujian otomatis tersimpan jika halaman sempat ter-refresh, musik latar aktif saat ujian maupun kuis, tersedia skor terbaik lokal dan unduh rekap CSV, serta perbaikan akurasi timer dan kunci jawaban.</p>
                   </div>
                 </div>
               </div>

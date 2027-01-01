@@ -1,76 +1,9 @@
 "use client"; 
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-
-// CUSTOM SELECT COMPONENT FOR HIGH-QUALITY DROPDOWNS
-function CustomSelect({ value, options, onChange, themeColor = "blue", compact = false }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const activeOption = options.find((opt) => opt.value === value) || options[0];
-
-  const hoverBg = themeColor === "blue" ? "hover:bg-blue-50 text-blue-900" : "hover:bg-orange-50 text-orange-900";
-  const activeBg = themeColor === "blue" ? "bg-blue-600 text-white" : "bg-orange-500 text-white";
-
-  return (
-    <div className="relative w-full text-left select-none animate-fadeIn" ref={containerRef}>
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className={`w-full bg-white border-2 rounded-xl flex items-center justify-between font-bold text-xs md:text-sm text-gray-700 shadow-sm hover:shadow transition-all duration-200 cursor-pointer ${
-          compact ? "py-2 px-3" : "py-3 px-4"
-        } ${
-          isOpen ? (themeColor === "blue" ? "border-blue-500 ring-2 ring-blue-100" : "border-orange-500 ring-2 ring-orange-100") : "border-gray-200"
-        }`}
-      >
-        <span className="truncate">{activeOption?.label || ""}</span>
-        <svg
-          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${isOpen ? "transform rotate-180" : ""}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      {isOpen && (
-        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-100 rounded-2xl shadow-xl py-1 overflow-hidden max-h-60 overflow-y-auto">
-          {options.map((option) => {
-            const isSelected = option.value === value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-                className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
-                  isSelected ? activeBg : `text-gray-600 ${hoverBg}`
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
+import CustomSelect from "@/components/CustomSelect";
 
 // DATA MATA PELAJARAN
 // Kita ubah strukturnya. Sekarang setiap mapel punya data khusus untuk kelas 5 dan 6.
@@ -106,9 +39,9 @@ const databaseMapel = [
     icon: "💻", 
     warna: "bg-blue-100 text-blue-500", 
     infoKelas: {
-      "5": { jumlahBab: 0, deskripsi: "Dasar Komputer" },
-      "6": { jumlahBab: 0, deskripsi: "Dasar Komputer" },
-      "semua": { jumlahBab: 0, deskripsi: "Dasar Komputer" }
+      "5": { jumlahBab: 3, deskripsi: "Dasar Komputer" },
+      "6": { jumlahBab: 3, deskripsi: "Dasar Komputer" },
+      "semua": { jumlahBab: 3, deskripsi: "Dasar Komputer" }
     }
   },
   { 
@@ -119,7 +52,7 @@ const databaseMapel = [
     warna: "bg-yellow-100 text-yellow-600", 
     infoKelas: {
       "5": { jumlahBab: 3, deskripsi: "Daily Conversation" },
-      "6": { jumlahBab: 2, deskripsi: "Grammar & Tenses" },
+      "6": { jumlahBab: 3, deskripsi: "Grammar & Reading" },
       "semua": { jumlahBab: 3, deskripsi: "Bahasa Inggris Lengkap" }
     }
   },
@@ -129,21 +62,11 @@ export function HalamanModulContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Read initial class from search parameters (default "5")
+  // Derive selected class directly from search parameters (default "5")
   const kelasParam = searchParams.get("kelas");
-  const initialKelas = kelasParam === "6" ? "6" : (kelasParam === "semua" ? "semua" : "5");
-
-  const [kelasTerpilih, setKelasTerpilih] = useState(initialKelas);
-
-  // Sync state with query parameters
-  useEffect(() => {
-    const currentParam = searchParams.get("kelas");
-    const syncKelas = currentParam === "6" ? "6" : (currentParam === "semua" ? "semua" : "5");
-    setKelasTerpilih(syncKelas);
-  }, [searchParams]);
+  const kelasTerpilih = kelasParam === "6" ? "6" : (kelasParam === "semua" ? "semua" : "5");
 
   const handleGantiKelas = (val) => {
-    setKelasTerpilih(val);
     router.push(`/modul?kelas=${val}`);
   };
 

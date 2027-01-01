@@ -8,11 +8,12 @@ import { ArrowLeft, CheckCircle2, XCircle, Lightbulb, MinusCircle } from "lucide
 // IMPORT DATA SOAL UNTUK FALLBACK PEMBAHASAN JIKA DATA LOCALSTORAGE LAMA BELUM LENGKAP
 import soalMtkPecahan from "@/data/mtk-kelas5-pecahan.json";
 import soalBingGreeting from "@/data/bing-kelas5-greeting.json";
-import soalIpa from "@/data/soalIpa.json"; 
+import soalIpa from "@/data/soalIpa.json";
+import soalKomputer from "@/data/komputer.json";
 import random from "@/data/random.json";
 
 const cariPembahasanDariDatabase = (pertanyaan) => {
-  const semuaSoal = [...soalMtkPecahan, ...soalBingGreeting, ...soalIpa, ...random];
+  const semuaSoal = [...soalMtkPecahan, ...soalBingGreeting, ...soalIpa, ...soalKomputer, ...random];
   const matched = semuaSoal.find(s => {
     const q1 = (s.PERTANYAAN || s.pertanyaan || "").trim();
     const q2 = (pertanyaan || "").trim();
@@ -31,26 +32,26 @@ export default function HalamanPembahasan() {
 
   useEffect(() => {
     // 1. AMBIL DATA DARI LOCAL STORAGE
-    // Pastikan kuncinya sama dengan yang disimpan di halaman ujian ("hasilUjian")
     const dataString = localStorage.getItem("hasilUjian");
     
     if (dataString) {
-      const data = JSON.parse(dataString);
-      setHasil(data);
+      const timer = setTimeout(() => {
+        try {
+          const data = JSON.parse(dataString);
+          setHasil(data);
 
-      // 2. KUNCI PERBAIKAN DI SINI:
-      // Jangan ambil dari JSON Import lagi! Ambil langsung dari 'soalUjian' yang tersimpan.
-      // Ini menjamin soal yang muncul SAMA PERSIS dengan yang dikerjakan tadi.
-      if (data.soalUjian && data.soalUjian.length > 0) {
-        setDataSoal(data.soalUjian);
-      } else {
-        // Fallback jika data soalUjian tidak ada di localStorage (kasus lama)
-        console.warn("Data soal tidak ditemukan di history.");
-      }
-      
-      setLoading(false);
+          if (data.soalUjian && data.soalUjian.length > 0) {
+            setDataSoal(data.soalUjian);
+          } else {
+            console.warn("Data soal tidak ditemukan di history.");
+          }
+          setLoading(false);
+        } catch {
+          router.replace("/");
+        }
+      }, 0);
+      return () => clearTimeout(timer);
     } else {
-      // Jika tidak ada data, kembalikan ke home
       router.replace("/");
     }
   }, [router]);
@@ -141,8 +142,13 @@ export default function HalamanPembahasan() {
                  </h3>
 
                  {soal.gambar && (
-                    <div className="flex justify-center mb-6 max-h-52 md:max-h-[300px] lg:max-h-[400px] overflow-hidden rounded-xl border bg-white p-3 shadow-sm">
-                      <img src={soal.gambar} alt="Pertanyaan" className="object-contain max-h-52 md:max-h-[300px] lg:max-h-[400px] w-auto" loading="lazy" />
+                    <div className="flex justify-center mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+                      <img
+                        src={soal.gambar}
+                        alt="Pertanyaan"
+                        style={{ maxHeight: "260px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+                        loading="lazy"
+                      />
                     </div>
                   )}
 

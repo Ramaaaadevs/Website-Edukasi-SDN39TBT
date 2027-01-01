@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import SwRegister from "@/components/SwRegister";
 import "./globals.css";
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col font-sans">
         
         {/* Bagian Atas */}
+        <SwRegister />
         <Navbar />
         
         {/* Bagian Tengah (KONTEN) */}
