@@ -143,6 +143,28 @@ export default function HalamanKuisBeregu() {
   const balapanLockRef = useRef([false, false]);
   const balapanIdxRef = useRef([0, 0]);
   const waktuHabisRef = useRef(false);
+  // Lacak posisi awal tiap jari (pointerId) untuk membedakan tap asli vs geser scroll
+  const pointerStartsRef = useRef(new Map());
+  const TAP_MOVE_THRESHOLD = 12;
+
+  const handleTapStart = (e, isDisabled) => {
+    if (isDisabled) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pointerStartsRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  };
+
+  const handleTapEnd = (e, onTap, isDisabled) => {
+    const start = pointerStartsRef.current.get(e.pointerId);
+    pointerStartsRef.current.delete(e.pointerId);
+    if (isDisabled || !start) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) <= TAP_MOVE_THRESHOLD) {
+      onTap();
+    }
+  };
+
+  const handleTapCancel = (e) => {
+    pointerStartsRef.current.delete(e.pointerId);
+  };
 
   useEffect(() => {
     waktuHabisRef.current = waktuHabis;
@@ -1004,17 +1026,14 @@ export default function HalamanKuisBeregu() {
                             key={opsi}
                             type="button"
                             disabled={st.feedback !== null}
-                            onPointerDown={(e) => {
-                              if (st.feedback !== null) return;
-                              e.preventDefault();
-                              handleJawabBalapan(teamIdx, opsi);
-                            }}
+                            onPointerDown={(e) => handleTapStart(e, st.feedback !== null)}
+                            onPointerUp={(e) => handleTapEnd(e, () => handleJawabBalapan(teamIdx, opsi), st.feedback !== null)}
+                            onPointerCancel={handleTapCancel}
                             onClick={(e) => {
-                              // Hanya fallback keyboard (Enter/Space); sentuh/klik sudah ditangani pointerdown
-                              if (e.detail === 0) handleJawabBalapan(teamIdx, opsi);
+                              if (e.detail === 0 && st.feedback === null) handleJawabBalapan(teamIdx, opsi);
                             }}
                             style={btnStyle}
-                            className={`touch-none select-none p-3.5 min-h-14 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
+                            className={`touch-pan-y select-none p-3.5 min-h-14 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
                               st.feedback !== null ? "cursor-default" : "cursor-pointer active:scale-[0.98]"
                             }`}
                           >
@@ -1265,16 +1284,14 @@ export default function HalamanKuisBeregu() {
                           key={opsi}
                           type="button"
                           disabled={terkunci}
-                          onPointerDown={(e) => {
-                            if (terkunci) return;
-                            e.preventDefault();
-                            handleJawabBelah(teamIdx, opsi);
-                          }}
+                          onPointerDown={(e) => handleTapStart(e, terkunci)}
+                          onPointerUp={(e) => handleTapEnd(e, () => handleJawabBelah(teamIdx, opsi), terkunci)}
+                          onPointerCancel={handleTapCancel}
                           onClick={(e) => {
-                            if (e.detail === 0) handleJawabBelah(teamIdx, opsi);
+                            if (e.detail === 0 && !terkunci) handleJawabBelah(teamIdx, opsi);
                           }}
                           style={btnStyle}
-                          className={`touch-none select-none p-4 min-h-16 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
+                          className={`touch-pan-y select-none p-4 min-h-16 rounded-xl border-2 font-bold text-left flex items-center gap-3 transition ${
                             terkunci ? "cursor-default" : "cursor-pointer active:scale-[0.98]"
                           }`}
                         >
