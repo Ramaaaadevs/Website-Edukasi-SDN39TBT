@@ -38,6 +38,9 @@ export default function Beranda() {
               </div>
               <h3 className="text-xl md:text-2xl font-black tracking-tight">Kabar Gembira! ✨</h3>
               <p className="text-white/80 text-xs md:text-sm font-semibold mt-1">Aplikasi 60KUIZ Sudah Diperbarui</p>
+              <span className="inline-block mt-2 px-3 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-sm">
+                Pembaruan: 1 Januari 2027
+              </span>
             </div>
 
             {/* Konten Scrollable untuk Murid, Guru, & Orang Tua (flex-1 overflow-y-auto) */}
